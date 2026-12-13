@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,8 @@ Route::middleware('guest')->group(function () {
 Route::post('/admin/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+// Area Terproteksi Admin CMS
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+});
