@@ -84,33 +84,6 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-dismissible fade show border-0 rounded-3 mb-4" style="background-color: #E8F8F0; color: #143826; font-weight: 600;" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-        </div>
-    @endif
-
-    {{-- Filter & Pencarian --}}
-    <form action="{{ route('admin.promo.index') }}" method="GET" class="row g-2 mb-4">
-        <div class="col-md-6">
-            <input type="text" name="q" value="{{ $search }}" class="form-control bg-white rounded-3" placeholder="Cari judul, label, atau deskripsi...">
-        </div>
-        <div class="col-md-3">
-            <select name="type" class="form-select bg-white rounded-3">
-                <option value="">Semua Jenis ({{ $stats['total'] }})</option>
-                <option value="ticket" @selected($type === 'ticket')>Tiket ({{ $stats['tickets'] }})</option>
-                <option value="promo" @selected($type === 'promo')>Promo ({{ $stats['promos'] }})</option>
-            </select>
-        </div>
-        <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn fw-bold text-white flex-fill rounded-3" style="background-color: #143826;">Filter</button>
-            @if($search || $type)
-                <a href="{{ route('admin.promo.index') }}" class="btn btn-outline-secondary rounded-3 fw-bold">Reset</a>
-            @endif
-        </div>
-    </form>
-
     {{-- Grid Kartu 2 Kolom --}}
     <div class="row g-4">
         @forelse($promos as $item)

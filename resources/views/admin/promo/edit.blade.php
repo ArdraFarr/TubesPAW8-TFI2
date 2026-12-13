@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit Paket Tiket & Promo')
-@section('breadcrumb', 'Tiket & Promo')
+@section('breadcrumb', 'Tiket & Promo › Edit Paket')
 
 @section('content')
     <form action="{{ route('admin.promo.update', $promo) }}" method="POST" enctype="multipart/form-data">
@@ -34,7 +34,6 @@
         color: #0B2419;
     }
 </style>
-@endpush
 
 @section('content')
 <div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1D2024;">

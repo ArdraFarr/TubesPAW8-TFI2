@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Tambah Paket Tiket & Promo')
-@section('breadcrumb', 'Tiket & Promo')
+@section('breadcrumb', 'Tiket & Promo › Tambah Paket')
 
 @section('content')
     <form action="{{ route('admin.promo.store') }}" method="POST" enctype="multipart/form-data">

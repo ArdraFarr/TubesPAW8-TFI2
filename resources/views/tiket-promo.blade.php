@@ -22,20 +22,18 @@
     }
     .promo-card-item {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        border: 2px solid #E2E8F0;
         border-radius: 20px;
         overflow: hidden;
         height: 100%;
         display: flex;
         flex-direction: column;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .promo-card-item.is-featured {
-        border: 2px solid #22A06B;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .promo-card-item:hover {
         transform: translateY(-3px);
-        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+        border-color: #22A06B;
+        box-shadow: 0 12px 26px rgba(20, 56, 38, 0.12);
     }
     .promo-card-media {
         position: relative;
@@ -91,24 +89,7 @@
         color: #64748B;
         font-weight: 500;
     }
-    .promo-btn-dark {
-        display: block;
-        width: 100%;
-        background-color: #143826;
-        color: #FFFFFF;
-        font-weight: 700;
-        font-size: 0.9rem;
-        padding: 11px 16px;
-        border-radius: 10px;
-        text-decoration: none;
-        text-align: center;
-        border: none;
-    }
-    .promo-btn-dark:hover {
-        background-color: #0B2419;
-        color: #FFFFFF;
-    }
-    .promo-btn-light {
+    .promo-btn-cta {
         display: block;
         width: 100%;
         background-color: #F1F5F9;
@@ -120,10 +101,15 @@
         text-decoration: none;
         text-align: center;
         border: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .promo-btn-light:hover {
-        background-color: #E2E8F0;
-        color: #0F172A;
+    .promo-card-item:hover .promo-btn-cta {
+        background-color: #143826;
+        color: #FFFFFF;
+    }
+    .promo-card-item:hover .promo-btn-cta:hover {
+        background-color: #0B2419;
+        color: #FFFFFF;
     }
     .promo-event-banner {
         background: radial-gradient(circle at 85% 35%, #2A6245 0%, #143826 55%, #0B2419 100%);
@@ -131,47 +117,22 @@
         padding: 36px;
         color: #FFFFFF;
     }
+    .promo-event-banner h2 {
+        color: #FFFFFF !important;
+    }
 </style>
 @endpush
 
 @section('content')
 <div class="promo-page-wrap py-5">
     <div class="container">
-        <div class="text-center mb-4">
+        <div class="text-center mb-5">
             <h1 class="promo-heading-title mb-2">Tiket &amp; Promo</h1>
             <p class="promo-heading-sub mb-0">Klik &ldquo;Pesan Sekarang&rdquo; untuk langsung ke WhatsApp.</p>
         </div>
 
-        {{-- Filter & Pencarian Ringkas --}}
-        <div class="row justify-content-center mb-4">
-            <div class="col-xl-11">
-                <form action="{{ route('tiket-promo') }}" method="GET" class="row g-2 align-items-center justify-content-between">
-                    <div class="col-auto d-flex flex-wrap gap-2">
-                        <a href="{{ route('tiket-promo', array_filter(['q' => $search])) }}"
-                           class="btn btn-sm rounded-pill px-3 fw-bold {{ empty($type) ? 'btn-success' : 'btn-outline-secondary' }}">
-                            Semua ({{ $counts['all'] }})
-                        </a>
-                        <a href="{{ route('tiket-promo', array_filter(['type' => 'ticket', 'q' => $search])) }}"
-                           class="btn btn-sm rounded-pill px-3 fw-bold {{ $type === 'ticket' ? 'btn-success' : 'btn-outline-secondary' }}">
-                            Tiket ({{ $counts['ticket'] }})
-                        </a>
-                        <a href="{{ route('tiket-promo', array_filter(['type' => 'promo', 'q' => $search])) }}"
-                           class="btn btn-sm rounded-pill px-3 fw-bold {{ $type === 'promo' ? 'btn-success' : 'btn-outline-secondary' }}">
-                            Promo ({{ $counts['promo'] }})
-                        </a>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="input-group input-group-sm">
-                            <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Cari tiket atau promo...">
-                            <button type="submit" class="btn fw-bold text-white" style="background-color: #143826;">Cari</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        {{-- Grid Kartu 3 Kolom --}}
-        <div class="row g-4">
+        {{-- Grid Kartu 3 Kolom (Baris Bawah Otomatis Rata Tengah) --}}
+        <div class="row g-4 justify-content-center">
             @forelse($items as $item)
                 @php
                     $hasPromo = !is_null($item->promo_price) && (float) $item->promo_price > 0;
@@ -181,7 +142,7 @@
                     $ctaText = $item->type === 'ticket' ? 'Pesan Tiket' : 'Klaim Promo Ini';
                 @endphp
                 <div class="col-md-6 col-lg-4">
-                    <div class="promo-card-item {{ $loop->first ? 'is-featured' : '' }}">
+                    <div class="promo-card-item">
                         <div class="promo-card-media">
                             @if($item->image_url)
                                 <img src="{{ $item->image_url }}" alt="{{ $item->title }}">
@@ -231,7 +192,7 @@
                                     href="https://wa.me/628112600999?text={{ urlencode('Halo Admin The Forest Island Purwokerto, saya ingin pesan/info: ' . $item->title) }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="{{ $loop->first ? 'promo-btn-dark' : 'promo-btn-light' }}"
+                                    class="promo-btn-cta"
                                 >
                                     {{ $ctaText }}
                                 </a>
@@ -242,8 +203,7 @@
             @empty
                 <div class="col-12">
                     <div class="border rounded-4 p-5 text-center" style="border-color: #E2E8F0 !important;">
-                        <p class="fw-bold mb-3" style="color: #143826;">Belum ada data tiket atau promo yang tampil.</p>
-                        <a href="{{ route('tiket-promo') }}" class="btn btn-sm btn-outline-success rounded-pill px-4">Reset Filter</a>
+                        <p class="fw-bold mb-0" style="color: #143826;">Belum ada data tiket atau promo yang tampil.</p>
                     </div>
                 </div>
             @endforelse
@@ -259,7 +219,7 @@
         <div class="promo-event-banner mt-5">
             <div class="row align-items-center g-3">
                 <div class="col-lg-8">
-                    <h2 class="h3 fw-extrabold mb-1">Rencanakan Acara Anda Tanpa Ribet</h2>
+                    <h2 class="h3 fw-extrabold mb-1 text-white" style="color: #FFFFFF !important;">Rencanakan Acara Anda Tanpa Ribet</h2>
                     <p class="mb-0" style="color: rgba(255,255,255,0.85); font-weight: 500;">
                         Jangan sampai kehabisan tempat untuk acara spesial Anda. Amankan slot rombongan atau acara via WhatsApp sekarang.
                     </p>

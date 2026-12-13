@@ -7,9 +7,9 @@
 @endif
 
 <style>
-    .tfi-form-shell {
+   .tfi-form-shell {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        max-width: 820px;
+        max-width: 960px;
         width: 100%;
         margin: 0 auto;
     }
