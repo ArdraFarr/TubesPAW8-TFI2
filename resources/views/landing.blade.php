@@ -8,8 +8,8 @@
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        background-color: #e9f7ef;
-        color: #166534;
+        background-color: #E8F8F0;
+        color: #143826;
         font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.05em;
@@ -21,9 +21,9 @@
         position: relative;
         border-radius: 1.5rem;
         overflow: hidden;
-        box-shadow: 0 20px 45px rgba(20, 66, 44, 0.14);
+        box-shadow: 0 20px 45px rgba(20, 56, 38, 0.14);
         aspect-ratio: 4 / 3;
-        background-color: #e9f2ec;
+        background-color: #E8F8F0;
     }
     .hero-floating-card {
         position: absolute;
@@ -36,14 +36,42 @@
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
     .video-frame-vertical {
+        position: relative;
         width: 100%;
         max-width: 280px;
         aspect-ratio: 9 / 16;
         border-radius: 1.5rem;
-        background-color: #eef3f0;
+        background-color: #EDF2EF;
         overflow: hidden;
-        box-shadow: 0 18px 36px rgba(20, 66, 44, 0.12);
+        box-shadow: 0 18px 36px rgba(20, 56, 38, 0.14);
         margin: 0 auto;
+    }
+    .video-dots {
+        position: absolute;
+        top: 0.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.4rem;
+        z-index: 3;
+        background: rgba(11, 36, 25, 0.45);
+        padding: 0.35rem 0.6rem;
+        border-radius: 999px;
+        backdrop-filter: blur(4px);
+    }
+    .video-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: none;
+        padding: 0;
+        background-color: rgba(255, 255, 255, 0.45);
+        transition: all 0.25s ease;
+        cursor: pointer;
+    }
+    .video-dot.active {
+        width: 22px;
+        background-color: #60D59B;
     }
     .facility-icon {
         width: 52px;
@@ -56,8 +84,8 @@
         margin-bottom: 0.75rem;
     }
     .faq-card {
-        background-color: #ffffff;
-        border: 1px solid #e7eee9;
+        background-color: #FFFFFF;
+        border: 1px solid #EDF2EF;
         border-radius: 1rem;
         padding: 1.25rem;
         height: 100%;
@@ -75,15 +103,22 @@
 @endpush
 
 @section('content')
+@php
+    $videoFiles = glob(public_path('videos/*.mp4')) ?: [];
+    natsort($videoFiles);
+    $videoUrls = array_values(array_map(fn ($path) => asset('videos/' . basename($path)), $videoFiles));
+@endphp
+
+<!-- 1. Hero Section -->
 <section class="py-5">
     <div class="container py-lg-3">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <span class="pill-tag mb-3">
-                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #25c26e;"></span>
+                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #60D59B;"></span>
                     Air Pegunungan Alami &bull; Buka 07.00 – 16.00
                 </span>
-                <h1 class="display-5 fw-bold mb-3" style="color: #14422c; line-height: 1.18;">
+                <h1 class="display-5 fw-extrabold mb-3" style="color: #143826; line-height: 1.18;">
                     Nikmati Kesegaran Berenang di Tengah Sejuknya Air Pegunungan
                 </h1>
                 <p class="text-muted mb-4">
@@ -119,7 +154,7 @@
                             <div class="fw-bold small text-dark">Kolam Renang dengan Taman Dinosaurus</div>
                         </div>
                         <span class="badge bg-warning bg-opacity-25 text-dark fw-bold px-2 py-1">
-                            <i class="bi bi-star-fill text-warning me-1"></i>4.6/5
+                            <i class="bi bi-star-fill text-warning me-1"></i>4.2/5
                         </span>
                     </div>
                 </div>
@@ -128,20 +163,39 @@
     </div>
 </section>
 
+<!-- 2. Section Video: Nikmati Keseruan (Multi-Video Autoplay Playlist) -->
 <section class="py-5">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-5 text-center">
                 <div class="video-frame-vertical d-flex align-items-center justify-content-center">
-                    @if (file_exists(public_path('videos/video1.mp4')))
-                        <video class="w-100 h-100 object-fit-cover" controls muted loop playsinline>
-                            <source src="{{ asset('videos/video1.mp4') }}" type="video/mp4">
+                    @if (count($videoUrls) > 0)
+                        @if (count($videoUrls) > 1)
+                            <div class="video-dots" id="playlistDots" aria-label="Indikator daftar video">
+                                @foreach ($videoUrls as $index => $url)
+                                    <button type="button"
+                                            class="video-dot {{ $index === 0 ? 'active' : '' }}"
+                                            data-index="{{ $index }}"
+                                            aria-label="Putar video {{ $index + 1 }}"></button>
+                                @endforeach
+                            </div>
+                        @endif
+
+                        <video id="forestPlaylistVideo"
+                               class="w-100 h-100 object-fit-cover"
+                               src="{{ $videoUrls[0] }}"
+                               autoplay
+                               muted
+                               playsinline
+                               controls>
                         </video>
                     @else
                         <div class="p-4 text-center text-muted">
                             <i class="bi bi-play-circle fs-1 text-success d-block mb-2"></i>
                             <div class="fw-semibold small text-dark">Video Suasana Wisata</div>
-                            <div style="font-size: 0.75rem;">Taruh file <code>public/videos/video1.mp4</code> untuk menampilkan video.</div>
+                            <div style="font-size: 0.75rem;">
+                                Taruh file <code>video1.mp4</code>, <code>video2.mp4</code>, dst. di folder <code>public/videos/</code> untuk memutar otomatis.
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -149,10 +203,10 @@
 
             <div class="col-lg-7">
                 <span class="pill-tag mb-3">
-                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #25c26e;"></span>
+                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #60D59B;"></span>
                     Air Pegunungan Alami &bull; Buka 07.00 – 16.00
                 </span>
-                <h2 class="fw-bold mb-3" style="color: #14422c;">Nikmati Keseruan !</h2>
+                <h2 class="fw-extrabold mb-3" style="color: #143826;">Nikmati Keseruan !</h2>
                 <p class="text-muted mb-4">
                     Rasakan kesegaran kolam berlatar pemandangan hutan alami dengan 7 kolam renang mata air,
                     kolam khusus wanita, hingga Taman Dinosaurus yang ramah keluarga.
@@ -177,10 +231,11 @@
     </div>
 </section>
 
-<section class="py-5" style="background-color: #f8fbf9;">
+<!-- 3. Fasilitas & Kenyamanan -->
+<section class="py-5" style="background-color: #F8F9FA;">
     <div class="container">
         <div class="text-center mb-4">
-            <h2 class="fw-bold mb-1" style="color: #14422c;">Fasilitas &amp; Kenyamanan</h2>
+            <h2 class="fw-extrabold mb-1" style="color: #143826;">Fasilitas &amp; Kenyamanan</h2>
             <p class="text-muted small mb-3">Fasilitas Utama, Ruang Santai, Toilet, Gazebo, dan Area Parkir.</p>
             <div class="d-flex justify-content-center gap-2">
                 <a href="{{ Route::has('wahana.public') ? route('wahana.public') : url('/wahana') }}" class="btn btn-forest-outline btn-sm px-3">Lihat Wahana</a>
@@ -235,6 +290,7 @@
     </div>
 </section>
 
+<!-- 4. Lokasi & Peta -->
 <section id="lokasi" class="py-5">
     <div class="container">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
@@ -251,10 +307,11 @@
     </div>
 </section>
 
-<section class="py-5" style="background-color: #f8fbf9;">
+<!-- 5. Alamat, Jam Buka, dan FAQ -->
+<section class="py-5" style="background-color: #F8F9FA;">
     <div class="container">
         <div class="text-center mb-4">
-            <h2 class="fw-bold mb-1" style="color: #14422c;">Alamat, Jam Buka, dan Yang Sering Ditanyakan</h2>
+            <h2 class="fw-extrabold mb-1" style="color: #143826;">Alamat, Jam Buka, dan Yang Sering Ditanyakan</h2>
             <p class="text-muted small mb-3">Informasi ringkas supaya calon pengunjung cepat ambil keputusan.</p>
             <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ada%20pertanyaan."
                target="_blank"
@@ -322,3 +379,44 @@
     </div>
 </section>
 @endsection
+
+@push('scripts')
+@if (count($videoUrls) > 0)
+<script>
+    (function () {
+        const playlist = @json($videoUrls);
+        const videoEl = document.getElementById('forestPlaylistVideo');
+        const dots = document.querySelectorAll('#playlistDots .video-dot');
+        if (!videoEl || playlist.length === 0) return;
+
+        let currentIndex = 0;
+
+        function playVideoAt(index) {
+            currentIndex = index % playlist.length;
+            videoEl.src = playlist[currentIndex];
+            videoEl.load();
+            videoEl.play().catch(() => {});
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        videoEl.addEventListener('ended', function () {
+            if (playlist.length === 1) {
+                videoEl.currentTime = 0;
+                videoEl.play().catch(() => {});
+            } else {
+                playVideoAt(currentIndex + 1);
+            }
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', function () {
+                playVideoAt(Number(this.dataset.index));
+            });
+        });
+    })();
+</script>
+@endif
+@endpush
