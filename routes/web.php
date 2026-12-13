@@ -4,6 +4,16 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WahanaPublicController;
+use App\Http\Controllers\Admin\WahanaController as AdminWahanaController;
+
+// Halaman Publik Wahana & Fasilitas (Abdiel)
+Route::get('/wahana', [WahanaPublicController::class, 'index'])->name('wahana.public');
+
+// Admin CMS Wahana & Fasilitas (Abdiel)
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::resource('wahana', AdminWahanaController::class)->except(['show']);
+});
 
 // Halaman Beranda Publik
 Route::get('/', function () {
