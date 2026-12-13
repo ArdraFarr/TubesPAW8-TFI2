@@ -4,85 +4,123 @@
 
 @push('styles')
 <style>
-    .hero-section {
-        background: linear-gradient(135deg, rgba(27, 67, 50, 0.92), rgba(45, 106, 79, 0.85)),
-                    url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-        color: #fff;
-        padding: 5.5rem 0;
+    .pill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background-color: #e9f7ef;
+        color: #166534;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        text-transform: uppercase;
     }
-    .feature-card {
-        border: none;
+    .hero-image-wrap {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 20px 45px rgba(20, 66, 44, 0.14);
+        aspect-ratio: 4 / 3;
+        background-color: #e9f2ec;
+    }
+    .hero-floating-card {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.96);
         border-radius: 1rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 0.85rem 1.1rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
-    .feature-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(27, 67, 50, 0.12);
+    .video-frame-vertical {
+        width: 100%;
+        max-width: 280px;
+        aspect-ratio: 9 / 16;
+        border-radius: 1.5rem;
+        background-color: #eef3f0;
+        overflow: hidden;
+        box-shadow: 0 18px 36px rgba(20, 66, 44, 0.12);
+        margin: 0 auto;
     }
-    .icon-circle {
+    .facility-icon {
         width: 52px;
         height: 52px;
         border-radius: 50%;
-        background-color: #d8f3dc;
-        color: #1b4332;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.4rem;
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+    }
+    .faq-card {
+        background-color: #ffffff;
+        border: 1px solid #e7eee9;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        height: 100%;
+    }
+    .faq-icon-box {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
 </style>
 @endpush
 
 @section('content')
-<section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center gy-4">
-            <div class="col-lg-7">
-                <span class="badge bg-light text-success fw-semibold px-3 py-2 mb-3">
-                    <i class="bi bi-geo-alt-fill me-1"></i> Baturraden, Purwokerto
+<section class="py-5">
+    <div class="container py-lg-3">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="pill-tag mb-3">
+                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #25c26e;"></span>
+                    Air Pegunungan Alami &bull; Buka 07.00 – 16.00
                 </span>
-                <h1 class="display-5 fw-bold mb-3">
-                    Wisata Air Pegunungan Alami &amp; Rekreasi Keluarga
+                <h1 class="display-5 fw-bold mb-3" style="color: #14422c; line-height: 1.18;">
+                    Nikmati Kesegaran Berenang di Tengah Sejuknya Air Pegunungan
                 </h1>
-                <p class="lead text-white-50 mb-4">
-                    Nikmati segarnya kolam renang mata air pegunungan, taman bunga yang asri,
-                    serta fasilitas keluarga yang nyaman di The Forest Island Purwokerto.
+                <p class="text-muted mb-4">
+                    Rasakan kesegaran kolam berlatar pemandangan hutan alami. Pesan tiket harian dan paket keluarga dengan mudah via WhatsApp.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ Route::has('tiket-promo') ? route('tiket-promo') : url('/tiket-promo') }}" class="btn btn-light text-success fw-semibold px-4 py-2">
-                        <i class="bi bi-ticket-perforated me-1"></i> Lihat Tiket &amp; Promo
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a href="{{ Route::has('tiket-promo') ? route('tiket-promo') : url('/tiket-promo') }}" class="btn btn-forest-outline">
+                        Lihat Promo
                     </a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ingin%20bertanya%20mengenai%20tiket%20dan%20reservasi."
+                    <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ingin%20bertanya%20tiket%20dan%20promo."
                        target="_blank"
-                       class="btn btn-outline-light px-4 py-2">
-                        <i class="bi bi-whatsapp me-1"></i> Pesan via WhatsApp
+                       class="btn btn-forest-dark">
+                        <i class="bi bi-whatsapp me-1"></i> Hubungi Kami
                     </a>
                 </div>
+                <div class="d-flex flex-wrap gap-4 pt-3 border-top small text-muted">
+                    <span><i class="bi bi-check2-circle text-success me-1"></i> Udara Sejuk 24°C</span>
+                    <span><i class="bi bi-water text-success me-1"></i> Sumber Mata Air Asli</span>
+                    <span><i class="bi bi-shield-check text-success me-1"></i> Aman &amp; Nyaman</span>
+                </div>
             </div>
-            <div class="col-lg-5">
-                <div class="card border-0 shadow-lg rounded-4 text-dark">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold text-success mb-3">
-                            <i class="bi bi-clock-history me-1"></i> Informasi Kunjungan
-                        </h5>
-                        <ul class="list-unstyled mb-0 small">
-                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Jam Operasional</span>
-                                <span class="fw-semibold">07.00 – 17.00 WIB</span>
-                            </li>
-                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Hari Buka</span>
-                                <span class="fw-semibold">Setiap Hari (Senin – Minggu)</span>
-                            </li>
-                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Lokasi</span>
-                                <span class="fw-semibold">Jl. Raya Baturraden, Purwokerto</span>
-                            </li>
-                            <li class="d-flex justify-content-between pt-2">
-                                <span class="text-muted">Cocok Untuk</span>
-                                <span class="fw-semibold">Keluarga, Sekolah &amp; Komunitas</span>
-                            </li>
-                        </ul>
+
+            <div class="col-lg-6">
+                <div class="hero-image-wrap">
+                    @if (file_exists(public_path('images/hero.jpg')))
+                        <img src="{{ asset('images/hero.jpg') }}" alt="The Forest Island Purwokerto" class="w-100 h-100 object-fit-cover">
+                    @else
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80" alt="The Forest Island Purwokerto" class="w-100 h-100 object-fit-cover">
+                    @endif
+                    <div class="hero-floating-card d-flex align-items-center justify-content-between gap-2">
+                        <div>
+                            <div class="text-uppercase fw-bold text-muted" style="font-size: 0.65rem; letter-spacing: 0.06em;">The Forest Island Purwokerto</div>
+                            <div class="fw-bold small text-dark">Kolam Renang dengan Taman Dinosaurus</div>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-25 text-dark fw-bold px-2 py-1">
+                            <i class="bi bi-star-fill text-warning me-1"></i>4.6/5
+                        </span>
                     </div>
                 </div>
             </div>
@@ -92,59 +130,191 @@
 
 <section class="py-5">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold">Jelajahi The Forest Island</h2>
-            <p class="text-muted mb-0">Temukan informasi terbaru seputar wahana, galeri, dan penawaran spesial kami.</p>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 text-center">
+                <div class="video-frame-vertical d-flex align-items-center justify-content-center">
+                    @if (file_exists(public_path('videos/video1.mp4')))
+                        <video class="w-100 h-100 object-fit-cover" controls muted loop playsinline>
+                            <source src="{{ asset('videos/video1.mp4') }}" type="video/mp4">
+                        </video>
+                    @else
+                        <div class="p-4 text-center text-muted">
+                            <i class="bi bi-play-circle fs-1 text-success d-block mb-2"></i>
+                            <div class="fw-semibold small text-dark">Video Suasana Wisata</div>
+                            <div style="font-size: 0.75rem;">Taruh file <code>public/videos/video1.mp4</code> untuk menampilkan video.</div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <span class="pill-tag mb-3">
+                    <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #25c26e;"></span>
+                    Air Pegunungan Alami &bull; Buka 07.00 – 16.00
+                </span>
+                <h2 class="fw-bold mb-3" style="color: #14422c;">Nikmati Keseruan !</h2>
+                <p class="text-muted mb-4">
+                    Rasakan kesegaran kolam berlatar pemandangan hutan alami dengan 7 kolam renang mata air,
+                    kolam khusus wanita, hingga Taman Dinosaurus yang ramah keluarga.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a href="{{ Route::has('tiket-promo') ? route('tiket-promo') : url('/tiket-promo') }}" class="btn btn-forest-outline">
+                        Lihat Promo
+                    </a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ingin%20bertanya%20paket%20kunjungan."
+                       target="_blank"
+                       class="btn btn-forest-dark">
+                        <i class="bi bi-whatsapp me-1"></i> Hubungi Kami
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 pt-3 border-top small text-muted">
+                    <span><i class="bi bi-check2-circle text-success me-1"></i> Udara Sejuk 24°C</span>
+                    <span><i class="bi bi-water text-success me-1"></i> Sumber Mata Air Asli</span>
+                    <span><i class="bi bi-shield-check text-success me-1"></i> Aman &amp; Nyaman</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #f8fbf9;">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-1" style="color: #14422c;">Fasilitas &amp; Kenyamanan</h2>
+            <p class="text-muted small mb-3">Fasilitas Utama, Ruang Santai, Toilet, Gazebo, dan Area Parkir.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{{ Route::has('wahana.public') ? route('wahana.public') : url('/wahana') }}" class="btn btn-forest-outline btn-sm px-3">Lihat Wahana</a>
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20menanyakan%20fasilitas%20The%20Forest%20Island."
+                   target="_blank"
+                   class="btn btn-forest-dark btn-sm px-3">Tanya Fasilitas via WhatsApp</a>
+            </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card feature-card h-100 shadow-sm p-3">
-                    <div class="card-body">
-                        <div class="icon-circle mb-3">
-                            <i class="bi bi-water"></i>
-                        </div>
-                        <h5 class="fw-bold">Wahana &amp; Fasilitas</h5>
-                        <p class="text-muted small">
-                            Kolam renang alami, taman bunga, gazebo keluarga, hingga area spot foto bernuansa hijau pegunungan.
-                        </p>
-                        <a href="{{ Route::has('wahana.public') ? route('wahana.public') : url('/wahana') }}" class="text-success fw-semibold text-decoration-none small">
-                            Lihat Wahana <i class="bi bi-arrow-right"></i>
-                        </a>
+        <div class="row g-4 text-center mt-2">
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-house-heart"></i></div>
+                <div class="small text-muted">Ruang Santai</div>
+                <div class="fw-bold small">Area duduk &amp; suasana nyaman</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-success bg-opacity-10 text-success"><i class="bi bi-droplet-half"></i></div>
+                <div class="small text-muted">Kamar Bilas &amp; Ruang Ganti</div>
+                <div class="fw-bold small">Tempat bilas bersih</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-shop-window"></i></div>
+                <div class="small text-muted">Gazebo</div>
+                <div class="fw-bold small">Tempat berkumpul keluarga</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-info bg-opacity-10 text-info"><i class="bi bi-p-square"></i></div>
+                <div class="small text-muted">Area Parkir</div>
+                <div class="fw-bold small">Kendaraan lebih terarah</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-success bg-opacity-10 text-success"><i class="bi bi-badge-wc"></i></div>
+                <div class="small text-muted">Toilet &amp; Kebersihan</div>
+                <div class="fw-bold small">Fasilitas terjaga</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-water"></i></div>
+                <div class="small text-muted">Perawatan Kolam</div>
+                <div class="fw-bold small">Kualitas air dijaga</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-signpost-split"></i></div>
+                <div class="small text-muted">Alur Kunjungan</div>
+                <div class="fw-bold small">Alur pengunjung lebih mudah</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="facility-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-compass"></i></div>
+                <div class="small text-muted">Akses Lokasi</div>
+                <div class="fw-bold small">Panduan area masuk &amp; sekitar</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="lokasi" class="py-5">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="ratio ratio-21x9" style="min-height: 300px;">
+                <iframe
+                    src="https://www.google.com/maps?q=The+Forest+Island+Purwokerto&output=embed"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #f8fbf9;">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-1" style="color: #14422c;">Alamat, Jam Buka, dan Yang Sering Ditanyakan</h2>
+            <p class="text-muted small mb-3">Informasi ringkas supaya calon pengunjung cepat ambil keputusan.</p>
+            <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ada%20pertanyaan."
+               target="_blank"
+               class="btn btn-forest-dark btn-sm px-4">
+                <i class="bi bi-whatsapp me-1"></i> Hubungi Kami
+            </a>
+        </div>
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-geo-alt-fill"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Alamat</h6>
+                        <p class="small text-muted mb-0">Jl. Raya Baturraden No. Km. 6, Dusun I Pandak, Kec. Baturraden, Kabupaten Banyumas — mudah diakses dengan area parkir luas.</p>
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card feature-card h-100 shadow-sm p-3">
-                    <div class="card-body">
-                        <div class="icon-circle mb-3">
-                            <i class="bi bi-images"></i>
-                        </div>
-                        <h5 class="fw-bold">Galeri Dokumentasi</h5>
-                        <p class="text-muted small">
-                            Intip suasana asli lokasi, kejernihan air kolam, dan keseruan pengunjung di The Forest Island.
-                        </p>
-                        <a href="{{ Route::has('galeri.index') ? route('galeri.index') : url('/galeri') }}" class="text-success fw-semibold text-decoration-none small">
-                            Buka Galeri <i class="bi bi-arrow-right"></i>
-                        </a>
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-warning bg-opacity-10 text-warning"><i class="bi bi-clock-fill"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Jam Buka</h6>
+                        <p class="small text-muted mb-0">Sabtu – Kamis: 07.00 – 16.00 WIB. Hari Jumat tutup rutin untuk perawatan &amp; pengurasan kolam.</p>
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card feature-card h-100 shadow-sm p-3">
-                    <div class="card-body">
-                        <div class="icon-circle mb-3">
-                            <i class="bi bi-ticket-perforated"></i>
-                        </div>
-                        <h5 class="fw-bold">Tiket &amp; Promo</h5>
-                        <p class="text-muted small">
-                            Cek harga tiket reguler weekday/weekend serta promo paket rombongan terbaru yang sedang aktif.
-                        </p>
-                        <a href="{{ Route::has('tiket-promo') ? route('tiket-promo') : url('/tiket-promo') }}" class="text-success fw-semibold text-decoration-none small">
-                            Cek Promo <i class="bi bi-arrow-right"></i>
-                        </a>
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-primary bg-opacity-10 text-primary"><i class="bi bi-ticket-perforated-fill"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Sering Ditanyakan: Tiket Bisa Online?</h6>
+                        <p class="small text-muted mb-0">Bisa reservasi rombongan via WhatsApp atau beli langsung di loket (tunai &amp; QRIS tersedia).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-stars"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Sering Ditanyakan: Sudah Termasuk Fasilitas?</h6>
+                        <p class="small text-muted mb-0">Tiket masuk sudah mencakup akses kolam renang dan area taman; penyewaan aula/sound system tersedia via WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-danger bg-opacity-10 text-danger"><i class="bi bi-people-fill"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Sering Ditanyakan: Batas Usia Kolam Anak?</h6>
+                        <p class="small text-muted mb-0">Tersedia kolam khusus anak yang aman untuk balita hingga usia 12 tahun dengan pengawasan tim kolam.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="faq-card d-flex gap-3">
+                    <span class="faq-icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-bag-check-fill"></i></span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Sering Ditanyakan: Apa yang Harus Dibawa?</h6>
+                        <p class="small text-muted mb-0">Pakaian renang yang nyaman, handuk, baju ganti, dan perlengkapan pribadi secukupnya.</p>
                     </div>
                 </div>
             </div>
