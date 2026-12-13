@@ -4,98 +4,98 @@
 @section('breadcrumb', 'Galeri Foto › Edit Foto')
 
 @section('content')
-<div class="container-fluid px-0">
-    <div class="mb-3">
-        <a href="{{ route('admin.galleries.index') }}" class="text-decoration-none text-secondary small d-inline-flex align-items-center gap-1">
-            <i class="bi bi-arrow-left"></i>
-            <span>Kembali ke Galeri Foto</span>
-        </a>
-    </div>
+<div class="container-fluid px-0" style="max-width: 960px;">
+    <a href="{{ route('admin.galleries.index') }}" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2 fw-semibold" style="color: #1D2024; font-size: 0.88rem;">
+        <i class="bi bi-arrow-left"></i>
+        <span>Kembali ke Galeri Foto</span>
+    </a>
 
-    <h1 class="h2 fw-bold text-dark mb-4">Edit Foto</h1>
+    <h1 class="fw-extrabold mb-4" style="color: #1D2024; font-size: 1.85rem; letter-spacing: -0.02em;">
+        Edit Foto
+    </h1>
 
-    <div class="card border-0 shadow-sm rounded-4" style="max-width: 780px;">
-        <div class="card-body p-4 p-md-5">
-            <form action="{{ route('admin.galleries.update', $gallery) }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
+    <div class="card bg-white shadow-sm p-4 p-md-5" style="border: 1px solid #EDF2EF; border-radius: 20px;">
+        <form action="{{ route('admin.galleries.update', $gallery) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
 
-                <div class="mb-4">
-                    <label class="form-label fw-semibold text-dark">Foto Galeri (Opsional jika tidak diganti)</label>
+            <div class="mb-4">
+                <label class="form-label fw-bold mb-2" style="color: #1D2024; font-size: 0.9rem;">Foto Galeri (Opsional jika tidak diganti)</label>
 
-                    <label for="imageInput"
-                           id="dropZone"
-                           class="d-block rounded-4 p-4 text-center border border-2 border-dashed bg-light"
-                           style="cursor: pointer; border-color: #cbd5e1 !important;">
-                        <div id="previewContainer" class="mb-3">
-                            <img id="imagePreview"
-                                 src="{{ $gallery->image_url }}"
-                                 alt="{{ $gallery->title }}"
-                                 class="img-fluid rounded-3 shadow-sm mx-auto"
-                                 style="max-height: 240px; object-fit: cover;">
-                        </div>
+                <label for="imageInput"
+                       id="dropZone"
+                       class="d-block p-4 p-md-5 text-center"
+                       style="cursor: pointer; border: 2px dashed #CBD5E1; background-color: #F8FAFC; border-radius: 16px;">
+                    <div id="previewContainer" class="mb-3">
+                        <img id="imagePreview"
+                             src="{{ $gallery->image_url }}"
+                             alt="{{ $gallery->title }}"
+                             class="img-fluid rounded-3 shadow-sm mx-auto"
+                             style="max-height: 240px; object-fit: cover;">
+                    </div>
 
-                        <div class="fw-semibold text-dark mb-1">
-                            Tarik &amp; lepas foto baru ke sini atau klik untuk mengganti
-                        </div>
-                        <div class="text-secondary small mb-3">
-                            Format yang didukung: JPG, PNG, atau WEBP (Maks. 5MB)
-                        </div>
+                    <p class="fw-bold mb-1" style="color: #1D2024; font-size: 0.92rem;">
+                        Tarik &amp; lepas foto baru ke sini atau klik untuk mengganti
+                    </p>
+                    <p class="mb-3" style="color: #94A3B8; font-size: 0.78rem;">
+                        Format yang didukung: JPG, PNG, atau WEBP (Maks. 5MB)
+                    </p>
 
-                        <span class="btn btn-white bg-white border rounded-3 px-4 py-2 fw-medium text-dark">
-                            <i class="bi bi-upload me-2"></i>Ganti File Foto
-                        </span>
-                    </label>
+                    <span class="btn btn-white border px-3 py-2 fw-semibold shadow-sm" style="background-color: #FFFFFF; border-radius: 10px; color: #1D2024; font-size: 0.85rem;">
+                        <i class="bi bi-upload me-1"></i> Ganti File Foto
+                    </span>
+                </label>
 
-                    <input type="file"
-                           name="image"
-                           id="imageInput"
-                           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                           class="d-none @error('image') is-invalid @enderror">
+                <input type="file"
+                       name="image"
+                       id="imageInput"
+                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                       class="d-none @error('image') is-invalid @enderror">
 
-                    @error('image')
-                        <div class="text-danger small mt-2">{{ $message }}</div>
-                    @enderror
-                </div>
+                @error('image')
+                    <div class="text-danger small mt-2">{{ $message }}</div>
+                @enderror
+            </div>
 
-                <div class="mb-4">
-                    <label for="title" class="form-label fw-semibold text-dark">Judul Foto</label>
-                    <input type="text"
-                           name="title"
-                           id="title"
-                           value="{{ old('title', $gallery->title) }}"
-                           placeholder="Contoh: Kolam Anak, Outdoor Luas..."
-                           class="form-control form-control-lg bg-light border-0 rounded-3 fs-6 @error('title') is-invalid @enderror"
-                           required>
-                    @error('title')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
+            <div class="mb-4">
+                <label for="title" class="form-label fw-bold mb-2" style="color: #1D2024; font-size: 0.9rem;">Judul Foto</label>
+                <input type="text"
+                       name="title"
+                       id="title"
+                       value="{{ old('title', $gallery->title) }}"
+                       placeholder="Contoh: Kolam Anak, Outdoor Luas..."
+                       class="form-control border-0 py-2.5 px-3 @error('title') is-invalid @enderror"
+                       style="background-color: #F3F4F6; border-radius: 10px; font-size: 0.9rem;"
+                       required>
+                @error('title')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
-                <div class="mb-4">
-                    <label for="description" class="form-label fw-semibold text-dark">Deskripsi</label>
-                    <textarea name="description"
-                              id="description"
-                              rows="4"
-                              placeholder="Tuliskan deskripsi singkat foto..."
-                              class="form-control bg-light border-0 rounded-3 @error('description') is-invalid @enderror"
-                              required>{{ old('description', $gallery->description) }}</textarea>
-                    @error('description')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
+            <div class="mb-4">
+                <label for="description" class="form-label fw-bold mb-2" style="color: #1D2024; font-size: 0.9rem;">Deskripsi</label>
+                <textarea name="description"
+                          id="description"
+                          rows="4"
+                          placeholder="Tuliskan deskripsi singkat foto..."
+                          class="form-control border-0 p-3 @error('description') is-invalid @enderror"
+                          style="background-color: #F3F4F6; border-radius: 12px; font-size: 0.9rem;"
+                          required>{{ old('description', $gallery->description) }}</textarea>
+                @error('description')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
 
-                <div class="d-flex justify-content-end align-items-center gap-2 pt-2">
-                    <a href="{{ route('admin.galleries.index') }}" class="btn btn-light px-4 py-2 rounded-3 fw-medium">
-                        Batal
-                    </a>
-                    <button type="submit" class="btn  px-4 py-2 rounded-3 fw-medium d-inline-flex align-items-center gap-2" style="background-color: #123F30; color: #ffffff; border: 1px solid #123F30;">
-                        <i class="bi bi-check2-circle"></i>
-                        <span>Simpan Perubahan</span>
-                    </button>
-                </div>
-            </form>
-        </div>
+            <div class="d-flex justify-content-end align-items-center gap-2 pt-3">
+                <a href="{{ route('admin.galleries.index') }}" class="btn px-4 py-2.5 fw-bold" style="background-color: #F3F4F6; color: #1D2024; border-radius: 12px; font-size: 0.9rem;">
+                    Batal
+                </a>
+                <button type="submit" class="btn btn-forest-dark px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2" style="border-radius: 12px; font-size: 0.9rem;">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 @endsection
@@ -124,14 +124,14 @@
     ['dragenter', 'dragover'].forEach(eventName => {
         dropZone.addEventListener(eventName, function (e) {
             e.preventDefault();
-            dropZone.classList.add('border-success');
+            dropZone.style.borderColor = '#4CAB7B';
         });
     });
 
     ['dragleave', 'drop'].forEach(eventName => {
         dropZone.addEventListener(eventName, function (e) {
             e.preventDefault();
-            dropZone.classList.remove('border-success');
+            dropZone.style.borderColor = '#CBD5E1';
         });
     });
 

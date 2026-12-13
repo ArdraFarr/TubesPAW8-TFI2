@@ -32,18 +32,7 @@
         </div>
     </div>
 
-    {{-- Notifikasi Sukses --}}
-    @if (session('success'))
-        <div class="alert alert-success border-0 shadow-sm d-flex align-items-center justify-content-between mb-4" style="background-color: #E8F8F0; color: #143826; border-radius: 12px;">
-            <div class="d-flex align-items-center gap-2 fw-semibold">
-                <i class="bi bi-check-circle-fill" style="color: #4CAB7B;"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
-    {{-- Sub-header & Pencarian --}}
+    {{-- Sub-header --}}
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
         <div class="d-flex align-items-center gap-2">
             <h2 class="fw-bold mb-0" style="color: #1D2024; font-size: 1.05rem;">
@@ -55,18 +44,6 @@
         </div>
 
         <div class="d-flex flex-wrap align-items-center gap-3">
-            <form action="{{ route('admin.wahana.index') }}" method="GET" class="d-flex align-items-center gap-2">
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-white border-end-0" style="border-color: #EDF2EF; border-radius: 10px 0 0 10px;">
-                        <i class="bi bi-search text-muted"></i>
-                    </span>
-                    <input type="text" name="search" value="{{ $search }}" class="form-control border-start-0" placeholder="Cari judul atau tag..." style="border-color: #EDF2EF; border-radius: 0 10px 10px 0; min-width: 210px;">
-                </div>
-                @if ($search)
-                    <a href="{{ route('admin.wahana.index') }}" class="btn btn-sm btn-light border" style="border-radius: 8px;">Reset</a>
-                @endif
-            </form>
-
             <span class="small d-none d-xl-inline-flex align-items-center gap-1" style="color: #586169; font-weight: 500;">
                 <i class="bi bi-grid-3x2-gap"></i> Urutan otomatis tersinkron ke beranda
             </span>
@@ -81,7 +58,7 @@
             </div>
             <h3 class="fw-bold mb-1" style="color: #1D2024; font-size: 1.1rem;">Belum Ada Data Wahana &amp; Fasilitas</h3>
             <p class="mb-3" style="color: #586169; font-size: 0.9rem;">
-                {{ $search ? 'Tidak ada data yang cocok dengan kata kunci pencarian Anda.' : 'Mulai tambahkan wahana atau fasilitas unggulan pertama Anda.' }}
+                Mulai tambahkan wahana atau fasilitas unggulan pertama Anda.
             </p>
             <div>
                 <a href="{{ route('admin.wahana.create') }}" class="btn btn-forest-dark px-4 py-2 fw-semibold" style="border-radius: 10px;">
