@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
@@ -9,6 +10,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+// Halaman Galeri Publik
+Route::get('/galeri', [GalleryController::class, 'publicIndex'])->name('galeri.index');
 
 // Autentikasi Admin
 Route::middleware('guest')->group(function () {
@@ -23,6 +27,9 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])
 // Area Terproteksi Admin CMS
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Manajemen Galeri Foto
+    Route::resource('galleries', GalleryController::class)->except(['show']);
 
     // Manajemen User Admin (Khusus Super Admin)
     Route::middleware('super_admin')->group(function () {
