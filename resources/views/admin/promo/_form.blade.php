@@ -1,3 +1,6 @@
+@php
+    $isEdit = $isEdit ?? (isset($promo) && !empty($promo->exists));
+@endphp
 @csrf
 @if($isEdit)
     @method('PUT')

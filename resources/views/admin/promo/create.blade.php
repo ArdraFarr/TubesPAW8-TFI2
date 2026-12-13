@@ -1,9 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Tiket / Promo')
-@section('breadcrumb', 'Tambah Tiket / Promo')
+@section('title', 'Tambah Paket Tiket & Promo')
+@section('breadcrumb', 'Tiket & Promo')
 
-@push('styles')
+@section('content')
+    <form action="{{ route('admin.promo.store') }}" method="POST" enctype="multipart/form-data">
+        @include('admin.promo._form', ['isEdit' => false])
+    </form>
+@endsection
 <style>
     .btn-forest-dark {
         background-color: #143826;

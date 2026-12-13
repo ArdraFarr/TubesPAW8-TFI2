@@ -1,9 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Tiket / Promo')
-@section('breadcrumb', 'Edit Tiket / Promo')
+@section('title', 'Edit Paket Tiket & Promo')
+@section('breadcrumb', 'Tiket & Promo')
 
-@push('styles')
+@section('content')
+    <form action="{{ route('admin.promo.update', $promo) }}" method="POST" enctype="multipart/form-data">
+        @include('admin.promo._form', ['isEdit' => true, 'promo' => $promo])
+    </form>
+@endsection
 <style>
     .btn-forest-dark {
         background-color: #143826;
