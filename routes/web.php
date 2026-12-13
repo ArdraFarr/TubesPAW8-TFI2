@@ -1,28 +1,28 @@
 <?php
 
 use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\PromoController as AdminPromoController;
+use App\Http\Controllers\Admin\WahanaController as AdminWahanaController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PromoController;
 use App\Http\Controllers\WahanaPublicController;
-use App\Http\Controllers\Admin\WahanaController as AdminWahanaController;
-
-// Halaman Publik Wahana & Fasilitas (Abdiel)
-Route::get('/wahana', [WahanaPublicController::class, 'index'])->name('wahana.public');
-
-// Admin CMS Wahana & Fasilitas (Abdiel)
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
-    Route::resource('wahana', AdminWahanaController::class)->except(['show']);
-});
+use Illuminate\Support\Facades\Route;
 
 // Halaman Beranda Publik
 Route::get('/', function () {
     return view('landing');
 })->name('home');
 
-// Halaman Galeri Publik
+// Halaman Publik Wahana & Fasilitas (Abdiel)
+Route::get('/wahana', [WahanaPublicController::class, 'index'])->name('wahana.public');
+
+// Halaman Publik Galeri Foto
 Route::get('/galeri', [GalleryController::class, 'publicIndex'])->name('galeri.index');
+
+// Halaman Publik Tiket & Promo
+Route::get('/tiket-promo', [PromoController::class, 'index'])->name('tiket-promo');
 
 // Autentikasi Admin
 Route::middleware('guest')->group(function () {
@@ -38,8 +38,14 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
+    // Manajemen Wahana & Fasilitas (Abdiel)
+    Route::resource('wahana', AdminWahanaController::class)->except(['show']);
+
     // Manajemen Galeri Foto
     Route::resource('galleries', GalleryController::class)->except(['show']);
+
+    // Manajemen Tiket & Promo (Super Admin & Admin Konten)
+    Route::resource('promo', AdminPromoController::class)->except(['show']);
 
     // Manajemen User Admin (Khusus Super Admin)
     Route::middleware('super_admin')->group(function () {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\GalleryApiController;
+use App\Http\Controllers\Api\PromoApiController;
 use App\Http\Controllers\Api\UserApiController;
 use App\Http\Controllers\Api\WahanaApiController;
 use Illuminate\Support\Facades\Route;
@@ -22,3 +23,9 @@ Route::get('/wahana', [WahanaApiController::class, 'index'])->name('api.wahana.i
 Route::get('/wahana/{id}', [WahanaApiController::class, 'show'])
     ->whereNumber('id')
     ->name('api.wahana.show');
+
+// REST API Modul Tiket & Promo (GET only)
+Route::get('/promo', [PromoApiController::class, 'index'])->name('api.promo.index');
+Route::get('/promo/{id}', [PromoApiController::class, 'show'])
+    ->whereNumber('id')
+    ->name('api.promo.show');
