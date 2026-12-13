@@ -1,14 +1,19 @@
 <?php
 
+use App\Http\Controllers\Admin\PromoController as AdminPromoController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PromoController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Beranda Publik
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+// Halaman Publik Tiket & Promo
+Route::get('/tiket-promo', [PromoController::class, 'index'])->name('tiket-promo');
 
 // Autentikasi Admin
 Route::middleware('guest')->group(function () {
@@ -23,6 +28,9 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])
 // Area Terproteksi Admin CMS
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Manajemen Tiket & Promo (Super Admin & Admin Konten)
+    Route::resource('promo', AdminPromoController::class)->except(['show']);
 
     // Manajemen User Admin (Khusus Super Admin)
     Route::middleware('super_admin')->group(function () {
