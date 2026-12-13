@@ -8,6 +8,7 @@
         @include('admin.promo._form', ['isEdit' => false])
     </form>
 @endsection
+
 <style>
     .btn-forest-dark {
         background-color: #143826;
@@ -34,7 +35,6 @@
         color: #0B2419;
     }
 </style>
-@endpush
 
 @section('content')
 <div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1D2024;">
