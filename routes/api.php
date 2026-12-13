@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\GalleryApiController;
 use App\Http\Controllers\Api\UserApiController;
+use App\Http\Controllers\Api\WahanaApiController;
 use Illuminate\Support\Facades\Route;
 
 // REST API Modul Manajemen User Admin (GET only)
@@ -15,3 +16,9 @@ Route::get('/galeri', [GalleryApiController::class, 'index'])->name('api.galeri.
 Route::get('/galeri/{id}', [GalleryApiController::class, 'show'])
     ->whereNumber('id')
     ->name('api.galeri.show');
+
+// REST API Modul Wahana & Fasilitas (GET only)
+Route::get('/wahana', [WahanaApiController::class, 'index'])->name('api.wahana.index');
+Route::get('/wahana/{id}', [WahanaApiController::class, 'show'])
+    ->whereNumber('id')
+    ->name('api.wahana.show');
