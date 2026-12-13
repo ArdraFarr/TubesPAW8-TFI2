@@ -3,206 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard — The Forest Island CMS')</title>
-
-    {{-- Bootstrap 5.3 & Bootstrap Icons CDN --}}
+    <title>@yield('title', 'Admin CMS — The Forest Island Purwokerto')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
     <style>
         :root {
-            --forest-dark: #123F30;
-            --forest-hover: #0d2f24;
+            --tfi-darkest: #0B2419;
+            --tfi-dark: #143826;
+            --tfi-active: #143826;
+            --tfi-accent: #4CAB7B;
+            --tfi-green: #60D59B;
+            --tfi-mint: #E8F8F0;
+            --tfi-bg: #F8F9FA;
+            --tfi-border: #EDF2EF;
+            --tfi-text: #1D2024;
+            --tfi-muted: #586169;
         }
         body {
-            background-color: #F8FAF9;
-            color: #1e293b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+            background-color: var(--tfi-bg);
+            color: var(--tfi-text);
+            overflow-x: hidden;
+        }
+
+        /* Hierarki Tipografi sesuai Panduan Desain */
+        h1, h2, h3, .fw-extrabold {
+            font-weight: 800 !important;
+            letter-spacing: -0.02em;
+        }
+        h4, h5, h6 {
+            font-weight: 700;
+        }
+        .text-muted {
+            color: var(--tfi-muted) !important;
+        }
+
+        .cms-wrapper {
+            display: flex;
             min-height: 100vh;
         }
-        .sidebar {
+        .cms-sidebar {
             width: 260px;
-            min-height: 100vh;
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            position: fixed;
-            top: 0;
-            left: 0;
+            background-color: #FFFFFF;
+            border-right: 1px solid var(--tfi-border);
             display: flex;
             flex-direction: column;
-            z-index: 1000;
+            flex-shrink: 0;
         }
-        .main-wrapper {
-            margin-left: 260px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        .cms-brand {
+            padding: 1.25rem 1.25rem 1rem;
+            border-bottom: 1px solid var(--tfi-border);
         }
-        .sidebar-section-title {
-            font-size: 0.7rem;
+        .cms-logo-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--tfi-mint);
+            color: var(--tfi-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .cms-nav-label {
+            font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.08em;
-            color: #94a3b8;
+            color: #798590;
             text-transform: uppercase;
-            padding: 0 1rem;
-            margin-top: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-        .sidebar-link {
+            padding: 1rem 0.75rem 0.4rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.65rem 1rem;
-            margin: 0.15rem 0.75rem;
-            border-radius: 0.65rem;
-            color: #475569;
-            text-decoration: none;
-            font-size: 0.9rem;
+            justify-content: space-between;
+        }
+        .badge-modular {
+            background-color: var(--tfi-accent);
+            color: #FFFFFF;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        .cms-sidebar .nav-link {
+            color: var(--tfi-muted);
+            font-size: 0.88rem;
             font-weight: 500;
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
             transition: all 0.15s ease;
         }
-        .sidebar-link:hover {
-            background-color: #f1f5f9;
-            color: var(--forest-dark);
+        .cms-sidebar .nav-link:hover {
+            background-color: var(--tfi-mint);
+            color: var(--tfi-dark);
         }
-        .sidebar-link.active {
-            background-color: var(--forest-dark);
-            color: #ffffff !important;
-            font-weight: 600;
+        .cms-sidebar .nav-link.active {
+            background-color: var(--tfi-active);
+            color: #FFFFFF;
+            font-weight: 700;
         }
-        .btn-forest {
-            background-color: var(--forest-dark);
-            color: #ffffff;
+        .cms-sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--tfi-border);
+            background-color: var(--tfi-bg);
+        }
+        .cms-profile-card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--tfi-border);
+            border-radius: 12px;
+            padding: 0.65rem 0.8rem;
+        }
+        .cms-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .cms-topbar {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--tfi-border);
+            padding: 0.9rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .status-pill {
+            background-color: var(--tfi-mint);
+            color: var(--tfi-dark);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.32rem 0.8rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .avatar-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #CBFCE3;
+            color: var(--tfi-dark);
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .btn-forest-dark {
+            background-color: var(--tfi-dark);
+            color: #FFFFFF;
             border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.86rem;
         }
-        .btn-forest:hover {
-            background-color: var(--forest-hover);
-            color: #ffffff;
-        }
-        .text-forest { color: var(--forest-dark) !important; }
-        .topbar {
-            height: 70px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        @media (max-width: 991.98px) {
-            .sidebar {
-                position: static;
-                width: 100%;
-                min-height: auto;
-            }
-            .main-wrapper {
-                margin-left: 0;
-            }
+        .btn-forest-dark:hover {
+            background-color: var(--tfi-darkest);
+            color: #FFFFFF;
         }
     </style>
+    @stack('styles')
 </head>
 <body>
+    @php
+        $user = auth()->user();
+        $initials = 'AD';
+        if ($user && $user->name) {
+            $parts = preg_split('/\s+/', trim($user->name));
+            $initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : ''));
+        }
+    @endphp
 
-    {{-- SIDEBAR KIRI --}}
-    <aside class="sidebar">
-        {{-- Logo CMS --}}
-        <div class="p-3 border-bottom d-flex align-items-center gap-2" style="height: 70px;">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo"
-                 style="height: 36px; width: auto; object-fit: contain;">
-            <div>
-                <div class="fw-bold text-dark lh-1" style="font-size: 0.9rem;">The Forest Island</div>
-                <small class="text-muted text-uppercase" style="font-size: 0.62rem; letter-spacing: 1px;">Purwokerto CMS</small>
-            </div>
-        </div>
-
-        {{-- Menu Navigasi --}}
-        <div class="flex-grow-1 py-2 overflow-auto">
-            <div class="sidebar-section-title">Utama</div>
-            <a href="{{ route('admin.dashboard') }}"
-               class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="bi bi-grid"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <div class="sidebar-section-title d-flex justify-content-between align-items-center">
-                <span>Konten Web</span>
-                <span class="badge rounded-pill bg-success bg-opacity-10 text-success" style="font-size: 0.6rem;">Modular</span>
-            </div>
-            <a href="{{ url('/admin/promo') }}"
-               class="sidebar-link {{ request()->is('admin/promo*') ? 'active' : '' }}">
-                <i class="bi bi-ticket-perforated"></i>
-                <span>Tiket &amp; Promo</span>
-            </a>
-            <a href="{{ route('admin.galleries.index') }}"
-               class="sidebar-link {{ request()->routeIs('admin.galleries.*') ? 'active' : '' }}">
-                <i class="bi bi-images"></i>
-                <span>Galeri Foto</span>
-            </a>
-
-            <div class="sidebar-section-title">Operasional</div>
-            <a href="{{ url('/admin/wahana') }}"
-               class="sidebar-link {{ request()->is('admin/wahana*') ? 'active' : '' }}">
-                <i class="bi bi-water"></i>
-                <span>Wahana &amp; Fasilitas</span>
-            </a>
-            <a href="{{ Route::has('admin.users.index') ? route('admin.users.index') : '#' }}"
-               class="sidebar-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                <i class="bi bi-gear"></i>
-                <span>Manajemen Admin</span>
-            </a>
-        </div>
-
-        {{-- Footer Sidebar: Profil & Tombol Logout --}}
-        <div class="p-3 border-top">
-            <div class="d-flex align-items-center justify-content-between bg-light rounded-3 p-2 border">
-                <div class="d-flex align-items-center gap-2 overflow-hidden">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shrink-0"
-                         style="width: 34px; height: 34px; background-color: var(--forest-dark); font-size: 0.8rem;">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+    <div class="cms-wrapper">
+        <aside class="cms-sidebar">
+            <div class="cms-brand">
+                <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin/dashboard') }}"
+                   class="d-flex align-items-center gap-2 text-decoration-none">
+                    <span class="cms-logo-box">
+                        @if (file_exists(public_path('images/logo.png')))
+                            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-100 h-100 object-fit-cover">
+                        @else
+                            <i class="bi bi-tree-fill fs-5"></i>
+                        @endif
+                    </span>
+                    <div>
+                        <div class="fw-bold text-dark lh-sm" style="font-size: 0.92rem;">The Forest Island</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Purwokerto CMS</div>
                     </div>
-                    <div class="text-truncate">
-                        <div class="fw-semibold text-dark text-truncate" style="font-size: 0.8rem;">{{ auth()->user()->name }}</div>
-                        <small class="text-success d-flex align-items-center gap-1" style="font-size: 0.7rem;">
-                            <i class="bi bi-circle-fill" style="font-size: 0.4rem;"></i> Online
-                        </small>
+                </a>
+            </div>
+
+            <div class="px-3 py-2 flex-grow-1">
+                <div class="cms-nav-label">Utama</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}"
+                           href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : url('/admin/dashboard') }}">
+                            <i class="bi bi-grid"></i> Dashboard
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="cms-nav-label">
+                    <span>Konten Web</span>
+                    <span class="badge-modular">Modular</span>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('admin/promo*') ? 'active' : '' }}"
+                           href="{{ Route::has('admin.promo.index') ? route('admin.promo.index') : url('/admin/promo') }}">
+                            <i class="bi bi-ticket-perforated"></i> Tiket &amp; Promo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('admin/galleries*') ? 'active' : '' }}"
+                           href="{{ Route::has('admin.galleries.index') ? route('admin.galleries.index') : url('/admin/galleries') }}">
+                            <i class="bi bi-images"></i> Galeri Foto
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="cms-nav-label">Operasional</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('admin/wahana*') ? 'active' : '' }}"
+                           href="{{ Route::has('admin.wahana.index') ? route('admin.wahana.index') : url('/admin/wahana') }}">
+                            <i class="bi bi-water"></i> Wahana &amp; Fasilitas
+                        </a>
+                    </li>
+
+                    @if ($user && $user->role === 'Super Admin')
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}"
+                               href="{{ Route::has('admin.users.index') ? route('admin.users.index') : url('/admin/users') }}">
+                                <i class="bi bi-gear"></i> Manajemen Admin
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+            </div>
+
+            <div class="cms-sidebar-footer">
+                <div class="cms-profile-card d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <span class="avatar-circle text-white" style="width: 32px; height: 32px; font-size: 0.75rem; background-color: #0B2419;">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <div class="min-w-0 lh-sm">
+                            <div class="fw-bold text-truncate" style="font-size: 0.8rem;">{{ $user->name ?? 'Admin Forest' }}</div>
+                            <div class="d-flex align-items-center gap-1" style="font-size: 0.7rem; color: #38825D;">
+                                <span class="rounded-circle" style="width: 6px; height: 6px; background-color: #60D59B;"></span>
+                                Online
+                            </div>
+                        </div>
                     </div>
+                    @if (Route::has('logout'))
+                        <form action="{{ route('logout') }}" method="POST" class="m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-link text-secondary p-1" title="Keluar">
+                                <i class="bi bi-box-arrow-right fs-6"></i>
+                            </button>
+                        </form>
+                    @endif
                 </div>
 
-                <form action="{{ route('logout') }}" method="POST" class="m-0">
-                    @csrf
-                    <button type="submit" class="btn btn-sm btn-link text-secondary p-1" title="Keluar (Logout)">
-                        <i class="bi bi-box-arrow-right fs-5"></i>
-                    </button>
-                </form>
+                <div class="d-flex align-items-center justify-content-between px-2 pt-1" style="font-size: 0.74rem;">
+                    <span class="text-muted"><i class="bi bi-patch-check me-1" style="color: #4CAB7B;"></i>v1.4 Live Mode</span>
+                    <a href="{{ url('/') }}" target="_blank" class="fw-bold text-decoration-none" style="color: #143826;">Pratinjau</a>
+                </div>
             </div>
+        </aside>
+
+        <div class="cms-main">
+            <header class="cms-topbar">
+                <div class="small text-muted d-flex align-items-center gap-2">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>CMS</span>
+                    <span>&rsaquo;</span>
+                    <span class="fw-bold text-dark">@yield('breadcrumb', 'The Forest Island Purwokerto')</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span class="status-pill d-none d-md-inline-flex">
+                        <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #60D59B;"></span>
+                        Sistem Aktif
+                    </span>
+
+                    @if ($user)
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="text-end lh-sm">
+                                <div class="fw-bold" style="font-size: 0.84rem;">{{ $user->name }}</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">{{ $user->role }}</div>
+                            </div>
+                            <span class="avatar-circle">{{ $initials }}</span>
+                        </div>
+                    @endif
+                </div>
+            </header>
+
+            <main class="p-4">
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm small" role="alert">
+                        <i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm small" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @yield('content')
+            </main>
         </div>
-    </aside>
-
-    {{-- AREA KANAN (TOPBAR + KONTEN) --}}
-    <div class="main-wrapper">
-        {{-- Topbar --}}
-        <header class="topbar px-4 d-flex align-items-center justify-content-between sticky-top">
-            <div class="small text-secondary d-flex align-items-center gap-2">
-                <i class="bi bi-grid-1x2"></i>
-                <span>CMS</span>
-                <span>&rsaquo;</span>
-                <span class="fw-semibold text-dark">@yield('breadcrumb', 'Dashboard')</span>
-            </div>
-
-            <div class="d-flex align-items-center gap-3">
-                <span class="badge rounded-pill bg-success bg-opacity-10 text-success px-3 py-2 d-none sm:inline-block" style="font-size: 0.72rem;">
-                    <i class="bi bi-circle-fill me-1" style="font-size: 0.45rem;"></i> Sistem Aktif
-                </span>
-                <div class="text-end d-none d-sm-block">
-                    <div class="fw-bold text-dark lh-1" style="font-size: 0.85rem;">{{ auth()->user()->name }}</div>
-                    <small class="text-muted" style="font-size: 0.72rem;">{{ auth()->user()->role }}</small>
-                </div>
-                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-forest bg-success bg-opacity-10"
-                     style="width: 38px; height: 38px; font-size: 0.85rem;">
-                    {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                </div>
-            </div>
-        </header>
-
-        {{-- Konten Halaman --}}
-        <main class="p-4 flex-grow-1">
-            @yield('content')
-        </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
