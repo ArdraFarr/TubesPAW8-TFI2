@@ -1,17 +1,31 @@
 @extends('layouts.app')
 
-@section('title', 'Galeri Foto — The Forest Island Purwokerto')
+@section('title', 'Galeri Foto ? The Forest Island Purwokerto')
 
 @section('content')
 <div class="container py-5">
-    <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="badge rounded-pill bg-success bg-opacity-10 text-forest px-3 py-2 mb-2 fw-semibold">
-            Galeri Wisata
-        </span>
-        <h1 class="display-6 fw-bold text-dark mb-2">Galeri Foto The Forest Island</h1>
-        <p class="text-secondary mb-0">
-            Intip suasana asri, area wisata, dan momen seru di The Forest Island Purwokerto.
+    {{-- Header & Tombol CTA --}}
+    <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+        <h1 class="fw-bold text-dark mb-2" style="font-size: 2.25rem; letter-spacing: -0.02em;">
+            Galeri Cepat: Rasakan Suasananya
+        </h1>
+        <p class="text-secondary mb-4" style="font-size: 1rem;">
+            Preview spot foto, suasana kolam, dan area resort.
         </p>
+
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+            <a href="{{ url('/#lokasi') }}"
+               class="btn bg-white text-dark border rounded-3 px-4 py-2 fw-semibold small shadow-2xs">
+                Lihat Lokasi
+            </a>
+            <a href="https://wa.me/6281234567890"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn rounded-3 px-4 py-2 fw-semibold small"
+               style="background-color: #123F30; color: #ffffff; border: 1px solid #123F30;">
+                Reservasi via WhatsApp
+            </a>
+        </div>
     </div>
 
     @if($galleries->isEmpty())
@@ -27,22 +41,35 @@
     @else
         <div class="row g-4">
             @foreach($galleries as $gallery)
-                <div class="col-12 col-sm-6 col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden gallery-card"
-                         style="cursor: pointer;"
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 rounded-4 overflow-hidden border gallery-card"
+                         style="cursor: pointer; border-color: #e2e8f0 !important; background-color: #f1f5f9;"
                          data-bs-toggle="modal"
                          data-bs-target="#galleryDetailModal"
                          data-title="{{ $gallery->title }}"
                          data-description="{{ $gallery->description }}"
-                         data-image="{{ $gallery->image_url }}">
-                        <div class="bg-light overflow-hidden" style="height: 240px;">
-                            <img src="{{ $gallery->image_url }}"
-                                 alt="{{ $gallery->title }}"
-                                 class="w-100 h-100 object-fit-cover">
+                         data-image="{{ $gallery->image_path ? $gallery->image_url : '' }}">
+                        <div class="position-relative overflow-hidden bg-light d-flex align-items-center justify-content-center"
+                             style="height: 195px;">
+                            @if($gallery->image_path)
+                                <img src="{{ $gallery->image_url }}"
+                                     alt="{{ $gallery->title }}"
+                                     class="w-100 h-100 object-fit-cover">
+                            @else
+                                <div class="text-center text-secondary p-3">
+                                    <i class="bi bi-image fs-1 d-block mb-1 opacity-50"></i>
+                                    <small class="d-block">Pratinjau foto belum diunggah</small>
+                                </div>
+                            @endif
                         </div>
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold text-dark mb-2">{{ $gallery->title }}</h5>
-                            <p class="text-secondary small mb-0">{{ $gallery->description }}</p>
+
+                        <div class="p-3" style="background-color: #f1f5f9;">
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.98rem;">
+                                {{ $gallery->title }}
+                            </h6>
+                            <p class="text-secondary small mb-0">
+                                {{ $gallery->description }}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -51,6 +78,7 @@
     @endif
 </div>
 
+{{-- Modal Pratinjau Foto --}}
 <div class="modal fade" id="galleryDetailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 rounded-4 overflow-hidden">
@@ -59,12 +87,18 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-4">
-                <div class="bg-light rounded-3 overflow-hidden mb-3 text-center">
+                <div id="modalImageWrapper"
+                     class="bg-light rounded-3 overflow-hidden mb-3 text-center d-flex align-items-center justify-content-center"
+                     style="min-height: 220px;">
                     <img id="modalGalleryImage"
                          src=""
                          alt=""
-                         class="img-fluid w-100"
+                         class="img-fluid w-100 d-none"
                          style="max-height: 460px; object-fit: cover;">
+                    <div id="modalImagePlaceholder" class="text-secondary p-4">
+                        <i class="bi bi-image fs-1 d-block mb-1 opacity-50"></i>
+                        <small class="d-block">File foto belum diunggah</small>
+                    </div>
                 </div>
                 <p id="modalGalleryDescription" class="text-secondary mb-0"></p>
             </div>
@@ -81,12 +115,27 @@
             const trigger = event.relatedTarget;
             if (!trigger) return;
 
-            document.getElementById('modalGalleryTitle').textContent = trigger.getAttribute('data-title') || '';
-            document.getElementById('modalGalleryDescription').textContent = trigger.getAttribute('data-description') || '';
+            const title = trigger.getAttribute('data-title') || '';
+            const description = trigger.getAttribute('data-description') || '';
+            const imageUrl = trigger.getAttribute('data-image') || '';
+
+            document.getElementById('modalGalleryTitle').textContent = title;
+            document.getElementById('modalGalleryDescription').textContent = description;
 
             const imgEl = document.getElementById('modalGalleryImage');
-            imgEl.src = trigger.getAttribute('data-image') || '';
-            imgEl.alt = trigger.getAttribute('data-title') || '';
+            const placeholderEl = document.getElementById('modalImagePlaceholder');
+
+            if (imageUrl) {
+                imgEl.src = imageUrl;
+                imgEl.alt = title;
+                imgEl.classList.remove('d-none');
+                placeholderEl.classList.add('d-none');
+            } else {
+                imgEl.src = '';
+                imgEl.alt = '';
+                imgEl.classList.add('d-none');
+                placeholderEl.classList.remove('d-none');
+            }
         });
     }
 </script>

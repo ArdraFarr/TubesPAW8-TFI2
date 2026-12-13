@@ -94,7 +94,7 @@
                     <a href="{{ route('admin.galleries.index') }}" class="btn btn-light px-4 py-2 rounded-3 fw-medium">
                         Batal
                     </a>
-                    <button type="submit" class="btn btn-forest px-4 py-2 rounded-3 fw-medium d-inline-flex align-items-center gap-2">
+                    <button type="submit" class="btn  px-4 py-2 rounded-3 fw-medium d-inline-flex align-items-center gap-2" style="background-color: #123F30; color: #ffffff; border: 1px solid #123F30;">
                         <i class="bi bi-cloud-arrow-up"></i>
                         <span>Simpan &amp; Unggah Foto</span>
                     </button>
