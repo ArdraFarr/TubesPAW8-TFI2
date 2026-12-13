@@ -9,7 +9,9 @@
 <style>
     .tfi-form-shell {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        max-width: 780px;
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
     }
     .tfi-back-link {
         display: inline-flex;
