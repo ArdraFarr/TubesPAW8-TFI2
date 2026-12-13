@@ -11,17 +11,22 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --tfi-dark: #14422c;
-            --tfi-primary: #1b4d34;
-            --tfi-green: #25c26e;
-            --tfi-green-hover: #1ea85e;
-            --tfi-soft: #f5f9f6;
-            --tfi-text: #1c2e24;
-            --tfi-muted: #5c6f64;
+            --tfi-darkest: #0B2419;
+            --tfi-dark: #143826;
+            --tfi-primary: #1C4633;
+            --tfi-accent: #4CAB7B;
+            --tfi-green: #60D59B;
+            --tfi-green-hover: #4CAB7B;
+            --tfi-mint: #E8F8F0;
+            --tfi-surface: #F8F9FA;
+            --tfi-border: #EDF2EF;
+            --tfi-text: #1D2024;
+            --tfi-muted: #586169;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #ffffff;
+            font-weight: 500;
+            background-color: #FFFFFF;
             color: var(--tfi-text);
             min-height: 100vh;
             display: flex;
@@ -29,16 +34,30 @@
         }
         main { flex: 1; }
 
+        /* Hierarki Tipografi sesuai Panduan Desain */
+        h1, h2, .fw-extrabold {
+            font-weight: 800 !important;
+            color: var(--tfi-dark);
+            letter-spacing: -0.02em;
+        }
+        h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--tfi-text);
+        }
+        .text-muted {
+            color: var(--tfi-muted) !important;
+        }
+
         .navbar-tfi {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e9f0eb;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--tfi-border);
             padding: 0.85rem 0;
         }
         .brand-logo-circle {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background-color: #e9f7ef;
+            background-color: var(--tfi-mint);
             color: var(--tfi-dark);
             display: inline-flex;
             align-items: center;
@@ -60,7 +79,7 @@
             color: var(--tfi-muted);
         }
         .navbar-tfi .nav-link {
-            color: #374b40;
+            color: var(--tfi-muted);
             font-weight: 500;
             font-size: 0.9rem;
             padding: 0.5rem 0.85rem !important;
@@ -71,9 +90,9 @@
             font-weight: 700;
         }
         .btn-login-pill {
-            border: 1.5px solid #cde6d7;
-            color: #1f8a50;
-            background-color: #ffffff;
+            border: 1.5px solid #A7D6C0;
+            color: var(--tfi-dark);
+            background-color: #FFFFFF;
             border-radius: 999px;
             font-size: 0.76rem;
             font-weight: 700;
@@ -81,13 +100,13 @@
             padding: 0.5rem 1.15rem;
         }
         .btn-login-pill:hover {
-            background-color: #eef9f2;
-            border-color: var(--tfi-green);
-            color: var(--tfi-dark);
+            background-color: var(--tfi-mint);
+            border-color: var(--tfi-accent);
+            color: var(--tfi-darkest);
         }
         .btn-wa-pill {
-            background-color: var(--tfi-green);
-            color: #ffffff;
+            background-color: var(--tfi-accent);
+            color: #FFFFFF;
             border: none;
             border-radius: 999px;
             font-size: 0.76rem;
@@ -96,61 +115,63 @@
             padding: 0.55rem 1.25rem;
         }
         .btn-wa-pill:hover {
-            background-color: var(--tfi-green-hover);
-            color: #ffffff;
+            background-color: var(--tfi-dark);
+            color: #FFFFFF;
         }
         .btn-forest-dark {
-            background-color: var(--tfi-primary);
-            color: #ffffff;
+            background-color: var(--tfi-dark);
+            color: #FFFFFF;
             border: none;
             border-radius: 10px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.88rem;
             padding: 0.62rem 1.25rem;
         }
         .btn-forest-dark:hover {
-            background-color: var(--tfi-dark);
-            color: #ffffff;
+            background-color: var(--tfi-darkest);
+            color: #FFFFFF;
         }
         .btn-forest-outline {
-            background-color: #ffffff;
+            background-color: #FFFFFF;
             color: var(--tfi-dark);
-            border: 1px solid #d5e2da;
+            border: 1px solid #C9D2CD;
             border-radius: 10px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.88rem;
             padding: 0.62rem 1.25rem;
         }
         .btn-forest-outline:hover {
-            background-color: var(--tfi-soft);
-            color: var(--tfi-dark);
+            background-color: var(--tfi-mint);
+            border-color: #A7D6C0;
+            color: var(--tfi-darkest);
         }
 
         .footer-tfi {
             background-color: var(--tfi-dark);
-            color: #d8ebe0;
+            color: #E8F8F0;
             padding: 3.5rem 0 1.75rem;
         }
         .footer-tfi .footer-heading {
             font-size: 0.78rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: #ffffff;
+            color: #FFFFFF;
             margin-bottom: 1rem;
         }
         .footer-tfi a.footer-link {
-            color: #c5dfd0;
+            color: #C9D2CD;
             text-decoration: none;
             font-size: 0.86rem;
+            font-weight: 500;
             display: block;
             margin-bottom: 0.5rem;
         }
         .footer-tfi a.footer-link:hover {
-            color: #ffffff;
+            color: #FFFFFF;
         }
         .footer-divider {
-            border-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.14);
         }
     </style>
     @stack('styles')
@@ -224,19 +245,19 @@
                             @if (file_exists(public_path('images/logo.png')))
                                 <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-100 h-100 object-fit-cover">
                             @else
-                                <i class="bi bi-tree-fill text-success"></i>
+                                <i class="bi bi-tree-fill" style="color: #143826;"></i>
                             @endif
                         </span>
                         <span class="fw-bold text-white fs-6">The Forest Island</span>
                     </div>
-                    <p class="small mb-3" style="color: #c5dfd0;">
+                    <p class="small mb-3" style="color: #C9D2CD;">
                         Destinasi wisata kolam renang alami bernuansa pegunungan sejuk dengan pemandangan hutan yang asri dan memukau.
                     </p>
                     <div class="d-flex align-items-start gap-2 small">
-                        <span class="rounded-circle mt-1 flex-shrink-0" style="width: 8px; height: 8px; background-color: #25c26e;"></span>
+                        <span class="rounded-circle mt-1 flex-shrink-0" style="width: 8px; height: 8px; background-color: #60D59B;"></span>
                         <div>
                             <div class="fw-semibold text-white">Buka Setiap Hari: 07.00 – 16.00 WIB</div>
-                            <div style="color: #c5dfd0;">Jumat Tutup</div>
+                            <div style="color: #C9D2CD;">Jumat Tutup</div>
                         </div>
                     </div>
                 </div>
@@ -262,7 +283,7 @@
 
                 <div class="col-lg-3 col-md-6">
                     <div class="footer-heading">Alamat &amp; Reservasi</div>
-                    <p class="small mb-3" style="color: #c5dfd0;">
+                    <p class="small mb-3" style="color: #C9D2CD;">
                         Jl. Raya Baturraden No. Km. 6, Dusun I Pandak, Pandak, Kec. Baturraden, Kabupaten Banyumas, Jawa Tengah 53151
                     </p>
                     <a href="https://wa.me/6281234567890?text=Halo%20The%20Forest%20Island%20Purwokerto%2C%20saya%20ingin%20melakukan%20reservasi."
@@ -274,7 +295,7 @@
             </div>
 
             <hr class="footer-divider my-4">
-            <div class="text-center small" style="color: #9dc2ae;">
+            <div class="text-center small" style="color: #A3ABA7;">
                 &copy; {{ date('Y') }} The Forest Island Purwokerto. Seluruh Hak Cipta Dilindungi.
             </div>
         </div>

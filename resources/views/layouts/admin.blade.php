@@ -11,25 +11,44 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --tfi-dark: #14422c;
-            --tfi-active: #14422c;
-            --tfi-green: #25c26e;
-            --tfi-bg: #f6f8f7;
-            --tfi-border: #e6ece8;
+            --tfi-darkest: #0B2419;
+            --tfi-dark: #143826;
+            --tfi-active: #143826;
+            --tfi-accent: #4CAB7B;
+            --tfi-green: #60D59B;
+            --tfi-mint: #E8F8F0;
+            --tfi-bg: #F8F9FA;
+            --tfi-border: #EDF2EF;
+            --tfi-text: #1D2024;
+            --tfi-muted: #586169;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
             background-color: var(--tfi-bg);
-            color: #1c2e24;
+            color: var(--tfi-text);
             overflow-x: hidden;
         }
+
+        /* Hierarki Tipografi sesuai Panduan Desain */
+        h1, h2, h3, .fw-extrabold {
+            font-weight: 800 !important;
+            letter-spacing: -0.02em;
+        }
+        h4, h5, h6 {
+            font-weight: 700;
+        }
+        .text-muted {
+            color: var(--tfi-muted) !important;
+        }
+
         .cms-wrapper {
             display: flex;
             min-height: 100vh;
         }
         .cms-sidebar {
             width: 260px;
-            background-color: #ffffff;
+            background-color: #FFFFFF;
             border-right: 1px solid var(--tfi-border);
             display: flex;
             flex-direction: column;
@@ -43,7 +62,7 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background-color: #e9f7ef;
+            background-color: var(--tfi-mint);
             color: var(--tfi-dark);
             display: inline-flex;
             align-items: center;
@@ -55,7 +74,7 @@
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.08em;
-            color: #7c8d83;
+            color: #798590;
             text-transform: uppercase;
             padding: 1rem 0.75rem 0.4rem;
             display: flex;
@@ -63,8 +82,8 @@
             justify-content: space-between;
         }
         .badge-modular {
-            background-color: #25c26e;
-            color: #ffffff;
+            background-color: var(--tfi-accent);
+            color: #FFFFFF;
             font-size: 0.62rem;
             font-weight: 700;
             padding: 0.2rem 0.55rem;
@@ -73,7 +92,7 @@
             letter-spacing: 0;
         }
         .cms-sidebar .nav-link {
-            color: #3f5247;
+            color: var(--tfi-muted);
             font-size: 0.88rem;
             font-weight: 500;
             border-radius: 10px;
@@ -85,21 +104,21 @@
             transition: all 0.15s ease;
         }
         .cms-sidebar .nav-link:hover {
-            background-color: #eef5f1;
+            background-color: var(--tfi-mint);
             color: var(--tfi-dark);
         }
         .cms-sidebar .nav-link.active {
             background-color: var(--tfi-active);
-            color: #ffffff;
-            font-weight: 600;
+            color: #FFFFFF;
+            font-weight: 700;
         }
         .cms-sidebar-footer {
             padding: 1rem;
             border-top: 1px solid var(--tfi-border);
-            background-color: #fafcfb;
+            background-color: var(--tfi-bg);
         }
         .cms-profile-card {
-            background-color: #ffffff;
+            background-color: #FFFFFF;
             border: 1px solid var(--tfi-border);
             border-radius: 12px;
             padding: 0.65rem 0.8rem;
@@ -111,7 +130,7 @@
             min-width: 0;
         }
         .cms-topbar {
-            background-color: #ffffff;
+            background-color: #FFFFFF;
             border-bottom: 1px solid var(--tfi-border);
             padding: 0.9rem 1.75rem;
             display: flex;
@@ -120,10 +139,10 @@
             gap: 1rem;
         }
         .status-pill {
-            background-color: #eef7f1;
-            color: #1b6b42;
+            background-color: var(--tfi-mint);
+            color: var(--tfi-dark);
             font-size: 0.76rem;
-            font-weight: 600;
+            font-weight: 700;
             padding: 0.32rem 0.8rem;
             border-radius: 999px;
             display: inline-flex;
@@ -134,9 +153,9 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background-color: #cdeed9;
+            background-color: #CBFCE3;
             color: var(--tfi-dark);
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.82rem;
             display: inline-flex;
             align-items: center;
@@ -145,23 +164,24 @@
         }
         .btn-forest-dark {
             background-color: var(--tfi-dark);
-            color: #ffffff;
+            color: #FFFFFF;
             border: none;
             border-radius: 10px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.86rem;
         }
         .btn-forest-dark:hover {
-            background-color: #0e3120;
-            color: #ffffff;
+            background-color: var(--tfi-darkest);
+            color: #FFFFFF;
         }
     </style>
     @stack('styles')
 </head>
 <body>
     @php
-        $user = auth()->user();$initials = 'AD';
-        if ($user &&$user->name) {
+        $user = auth()->user();
+        $initials = 'AD';
+        if ($user && $user->name) {
             $parts = preg_split('/\s+/', trim($user->name));
             $initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : ''));
         }
@@ -225,7 +245,7 @@
                         </a>
                     </li>
 
-                    @if ($user &&$user->role === 'Super Admin')
+                    @if ($user && $user->role === 'Super Admin')
                         <li class="nav-item">
                             <a class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}"
                                href="{{ Route::has('admin.users.index') ? route('admin.users.index') : url('/admin/users') }}">
@@ -239,13 +259,13 @@
             <div class="cms-sidebar-footer">
                 <div class="cms-profile-card d-flex align-items-center justify-content-between gap-2 mb-2">
                     <div class="d-flex align-items-center gap-2 min-w-0">
-                        <span class="avatar-circle bg-dark text-white" style="width: 32px; height: 32px; font-size: 0.75rem;">
+                        <span class="avatar-circle text-white" style="width: 32px; height: 32px; font-size: 0.75rem; background-color: #0B2419;">
                             <i class="bi bi-person"></i>
                         </span>
                         <div class="min-w-0 lh-sm">
-                            <div class="fw-semibold text-truncate" style="font-size: 0.8rem;">{{ $user->name ?? 'Admin Forest' }}</div>
-                            <div class="d-flex align-items-center gap-1" style="font-size: 0.7rem; color: #1f9d57;">
-                                <span class="rounded-circle" style="width: 6px; height: 6px; background-color: #25c26e;"></span>
+                            <div class="fw-bold text-truncate" style="font-size: 0.8rem;">{{ $user->name ?? 'Admin Forest' }}</div>
+                            <div class="d-flex align-items-center gap-1" style="font-size: 0.7rem; color: #38825D;">
+                                <span class="rounded-circle" style="width: 6px; height: 6px; background-color: #60D59B;"></span>
                                 Online
                             </div>
                         </div>
@@ -261,8 +281,8 @@
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between px-2 pt-1" style="font-size: 0.74rem;">
-                    <span class="text-muted"><i class="bi bi-patch-check text-success me-1"></i>v1.4 Live Mode</span>
-                    <a href="{{ url('/') }}" target="_blank" class="text-success fw-semibold text-decoration-none">Pratinjau</a>
+                    <span class="text-muted"><i class="bi bi-patch-check me-1" style="color: #4CAB7B;"></i>v1.4 Live Mode</span>
+                    <a href="{{ url('/') }}" target="_blank" class="fw-bold text-decoration-none" style="color: #143826;">Pratinjau</a>
                 </div>
             </div>
         </aside>
@@ -273,12 +293,12 @@
                     <i class="bi bi-grid-1x2"></i>
                     <span>CMS</span>
                     <span>&rsaquo;</span>
-                    <span class="fw-semibold text-dark">@yield('breadcrumb', 'The Forest Island Purwokerto')</span>
+                    <span class="fw-bold text-dark">@yield('breadcrumb', 'The Forest Island Purwokerto')</span>
                 </div>
 
                 <div class="d-flex align-items-center gap-3">
                     <span class="status-pill d-none d-md-inline-flex">
-                        <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #25c26e;"></span>
+                        <span class="rounded-circle" style="width: 7px; height: 7px; background-color: #60D59B;"></span>
                         Sistem Aktif
                     </span>
 
