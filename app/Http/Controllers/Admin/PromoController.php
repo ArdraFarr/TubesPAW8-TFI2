@@ -53,6 +53,7 @@ class PromoController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validatePromo($request);
+        $validated = $this->syncPromoPrice($request, $validated);
 
         $validated['is_active'] = $request->boolean('is_active');
         $validated['slug'] = Promo::generateUniqueSlug($validated['title']);
@@ -82,6 +83,7 @@ class PromoController extends Controller
     public function update(Request $request, Promo $promo): RedirectResponse
     {
         $validated = $this->validatePromo($request, $promo->id);
+        $validated = $this->syncPromoPrice($request, $validated);
 
         $validated['is_active'] = $request->boolean('is_active');
 
@@ -120,6 +122,27 @@ class PromoController extends Controller
     }
 
     /**
+     * Sinkronisasi promo_price agar selalu mengikuti original_price & discount_percent.
+     */
+    protected function syncPromoPrice(Request $request, array $validated): array
+    {
+        if ($request->filled('promo_price')) {
+            return $validated;
+        }
+
+        $originalPrice = (float) ($validated['original_price'] ?? 0);
+        $discountPercent = (int) ($validated['discount_percent'] ?? 0);
+
+        if ($originalPrice > 0 && $discountPercent > 0) {
+            $validated['promo_price'] = round($originalPrice - ($originalPrice * ($discountPercent / 100)));
+        } else {
+            $validated['promo_price'] = null;
+        }
+
+        return $validated;
+    }
+
+    /**
      * Server-side validation rules for store & update.
      */
     protected function validatePromo(Request $request, ?int $ignoreId = null): array
@@ -147,7 +170,7 @@ class PromoController extends Controller
             'quota' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'valid_from' => ['nullable', 'date'],
             'valid_until' => ['nullable', 'date', 'after_or_equal:valid_from'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_active' => ['nullable', 'boolean'],
         ], [
             'title.required' => 'Judul tiket/promo wajib diisi.',
@@ -169,7 +192,7 @@ class PromoController extends Controller
             'valid_until.after_or_equal' => 'Tanggal berakhir harus sama dengan atau setelah tanggal mulai.',
             'image.image' => 'File yang diunggah harus berupa gambar.',
             'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
-            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+            'image.max' => 'Ukuran gambar maksimal 5 MB.',
         ]);
     }
 }
