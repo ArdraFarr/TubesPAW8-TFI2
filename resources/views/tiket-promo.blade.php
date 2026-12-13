@@ -4,357 +4,246 @@
 
 @push('styles')
 <style>
-    .tfi-promo-page {
+    .promo-page-wrap {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        background-color: #F8F9FA;
+        background-color: #FFFFFF;
         color: #1D2024;
     }
-    .tfi-promo-hero {
-        background: linear-gradient(135deg, #E8F8F0 0%, #FFFFFF 65%, #E8F8F0 100%);
-        border-bottom: 1px solid #EDF2EF;
-        padding: 56px 0 44px;
+    .promo-heading-title {
+        font-size: 2.35rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.02em;
     }
-    .tfi-pill-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background-color: #FFFFFF;
-        color: #143826;
-        border: 1px solid #60D59B;
-        border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 0.82rem;
-        font-weight: 700;
+    .promo-heading-sub {
+        color: #64748B;
+        font-size: 1rem;
+        font-weight: 500;
     }
-    .tfi-filter-box {
-        background-color: #FFFFFF;
-        border: 1px solid #EDF2EF;
-        border-radius: 16px;
-        padding: 18px;
-        box-shadow: 0 4px 16px rgba(20, 56, 38, 0.04);
-    }
-    .tfi-filter-tab {
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 0.85rem;
-        padding: 7px 16px;
-        border: 1px solid #EDF2EF;
-        background-color: #F8F9FA;
-        color: #586169;
-        text-decoration: none;
-        transition: all 0.2s ease;
-    }
-    .tfi-filter-tab:hover {
-        background-color: #E8F8F0;
-        color: #143826;
-        border-color: #4CAB7B;
-    }
-    .tfi-filter-tab.active {
-        background-color: #143826;
-        color: #FFFFFF;
-        border-color: #143826;
-    }
-    .tfi-promo-card {
-        background-color: #FFFFFF;
-        border: 1px solid #EDF2EF;
-        border-radius: 18px;
+    .promo-card-item {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
         overflow: hidden;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
         height: 100%;
         display: flex;
         flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .tfi-promo-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 28px rgba(20, 56, 38, 0.08);
+    .promo-card-item.is-featured {
+        border: 2px solid #22A06B;
     }
-    .tfi-promo-img-wrap {
+    .promo-card-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    .promo-card-media {
         position: relative;
-        height: 205px;
+        height: 195px;
         background-color: #E8F8F0;
         overflow: hidden;
     }
-    .tfi-promo-img-wrap img {
+    .promo-card-media img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
     }
-    .tfi-discount-tag {
+    .promo-badge-topleft {
         position: absolute;
         top: 12px;
-        right: 12px;
-        background-color: #60D59B;
-        color: #0B2419;
+        left: 12px;
+        background-color: #B91C3C;
+        color: #FFFFFF;
+        font-size: 0.7rem;
         font-weight: 800;
-        font-size: 0.78rem;
-        padding: 5px 10px;
-        border-radius: 999px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
     }
-    .tfi-type-pill {
-        font-size: 0.75rem;
+    .promo-badge-bottomright {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background-color: rgba(15, 23, 42, 0.85);
+        color: #FFFFFF;
+        font-size: 0.72rem;
         font-weight: 700;
         padding: 4px 10px;
-        border-radius: 999px;
+        border-radius: 7px;
     }
-    .tfi-type-ticket {
-        background-color: #E8F8F0;
-        color: #143826;
-        border: 1px solid #60D59B;
-    }
-    .tfi-type-promo {
-        background-color: #143826;
-        color: #FFFFFF;
-    }
-    .tfi-price-now {
-        font-size: 1.25rem;
+    .promo-cat-label {
+        font-size: 0.72rem;
         font-weight: 800;
-        color: #143826;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
     }
-    .tfi-price-old {
+    .promo-price-text {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1.15;
+    }
+    .promo-price-unit {
         font-size: 0.85rem;
+        color: #64748B;
         font-weight: 500;
-        color: #586169;
-        text-decoration: line-through;
     }
-    .btn-forest-dark {
+    .promo-btn-dark {
+        display: block;
+        width: 100%;
         background-color: #143826;
-        border-color: #143826;
         color: #FFFFFF;
         font-weight: 700;
-    }
-    .btn-forest-dark:hover,
-    .btn-forest-dark:focus {
-        background-color: #0B2419;
-        border-color: #0B2419;
-        color: #FFFFFF;
-    }
-    .btn-forest-outline {
-        background-color: transparent;
-        border-color: #4CAB7B;
-        color: #143826;
-        font-weight: 700;
-    }
-    .btn-forest-outline:hover,
-    .btn-forest-outline:focus {
-        background-color: #E8F8F0;
-        border-color: #143826;
-        color: #0B2419;
-    }
-    .btn-wa-pill {
-        background-color: #143826;
-        border: 1px solid #143826;
-        color: #FFFFFF;
-        font-weight: 700;
-        border-radius: 999px;
-        padding: 8px 16px;
+        font-size: 0.9rem;
+        padding: 11px 16px;
+        border-radius: 10px;
         text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        transition: all 0.2s ease;
+        text-align: center;
+        border: none;
     }
-    .btn-wa-pill:hover,
-    .btn-wa-pill:focus {
+    .promo-btn-dark:hover {
         background-color: #0B2419;
-        border-color: #0B2419;
+        color: #FFFFFF;
+    }
+    .promo-btn-light {
+        display: block;
+        width: 100%;
+        background-color: #F1F5F9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 11px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        text-align: center;
+        border: none;
+    }
+    .promo-btn-light:hover {
+        background-color: #E2E8F0;
+        color: #0F172A;
+    }
+    .promo-event-banner {
+        background: radial-gradient(circle at 85% 35%, #2A6245 0%, #143826 55%, #0B2419 100%);
+        border-radius: 22px;
+        padding: 36px;
         color: #FFFFFF;
     }
 </style>
 @endpush
 
 @section('content')
-<div class="tfi-promo-page pb-5">
-    {{-- Hero Section --}}
-    <section class="tfi-promo-hero">
-        <div class="container">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-8">
-                    <span class="tfi-pill-badge mb-3">
-                        <i class="bi bi-ticket-perforated-fill" style="color: #4CAB7B;"></i>
-                        The Forest Island Purwokerto
-                    </span>
-                    <h1 class="display-5 fw-extrabold mb-2" style="color: #143826;">
-                        Tiket Masuk &amp; Promo Spesial
-                    </h1>
-                    <p class="lead mb-0" style="color: #586169; font-weight: 500;">
-                        Temukan pilihan tiket wisata, paket bundling keluarga, serta promo menarik untuk liburan seru di tengah suasana asri Purwokerto.
-                    </p>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a
-                        href="https://wa.me/628112600999?text={{ urlencode('Halo Admin The Forest Island Purwokerto, saya ingin tanya info tiket & promo terbaru.') }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn-wa-pill px-4 py-3"
-                    >
-                        <i class="bi bi-whatsapp fs-5" style="color: #60D59B;"></i>
-                        Tanya Reservasi via WhatsApp
-                    </a>
-                </div>
-            </div>
+<div class="promo-page-wrap py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h1 class="promo-heading-title mb-2">Tiket &amp; Promo</h1>
+            <p class="promo-heading-sub mb-0">Klik &ldquo;Pesan Sekarang&rdquo; untuk langsung ke WhatsApp.</p>
         </div>
-    </section>
 
-    {{-- Filter & Search Section --}}
-    <section class="container mt-4 mb-4">
-        <div class="tfi-filter-box">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div class="d-flex flex-wrap gap-2">
-                    <a
-                        href="{{ route('tiket-promo', array_filter(['q' => $search])) }}"
-                        class="tfi-filter-tab {{ empty($type) ? 'active' : '' }}"
-                    >
-                        Semua ({{ $counts['all'] }})
-                    </a>
-                    <a
-                        href="{{ route('tiket-promo', array_filter(['type' => 'ticket', 'q' => $search])) }}"
-                        class="tfi-filter-tab {{ $type === 'ticket' ? 'active' : '' }}"
-                    >
-                        Tiket ({{ $counts['ticket'] }})
-                    </a>
-                    <a
-                        href="{{ route('tiket-promo', array_filter(['type' => 'promo', 'q' => $search])) }}"
-                        class="tfi-filter-tab {{ $type === 'promo' ? 'active' : '' }}"
-                    >
-                        Promo ({{ $counts['promo'] }})
-                    </a>
-                </div>
-            </div>
-
-            <form action="{{ route('tiket-promo') }}" method="GET" class="row g-2">
-                @if($type)
-                    <input type="hidden" name="type" value="{{ $type }}">
-                @endif
-                <div class="col-md-9">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white" style="border-color: #EDF2EF; color: #586169;">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input
-                            type="text"
-                            name="q"
-                            value="{{ $search }}"
-                            class="form-control"
-                            style="border-color: #EDF2EF;"
-                            placeholder="Cari tiket weekday, bundling keluarga, atau promo..."
-                        >
-                    </div>
-                </div>
-                <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-forest-dark flex-fill rounded-3">
-                        Cari
-                    </button>
-                    @if($search || $type)
-                        <a href="{{ route('tiket-promo') }}" class="btn btn-forest-outline rounded-3">
-                            Reset
+        {{-- Filter & Pencarian Ringkas --}}
+        <div class="row justify-content-center mb-4">
+            <div class="col-xl-11">
+                <form action="{{ route('tiket-promo') }}" method="GET" class="row g-2 align-items-center justify-content-between">
+                    <div class="col-auto d-flex flex-wrap gap-2">
+                        <a href="{{ route('tiket-promo', array_filter(['q' => $search])) }}"
+                           class="btn btn-sm rounded-pill px-3 fw-bold {{ empty($type) ? 'btn-success' : 'btn-outline-secondary' }}">
+                            Semua ({{ $counts['all'] }})
                         </a>
-                    @endif
-                </div>
-            </form>
+                        <a href="{{ route('tiket-promo', array_filter(['type' => 'ticket', 'q' => $search])) }}"
+                           class="btn btn-sm rounded-pill px-3 fw-bold {{ $type === 'ticket' ? 'btn-success' : 'btn-outline-secondary' }}">
+                            Tiket ({{ $counts['ticket'] }})
+                        </a>
+                        <a href="{{ route('tiket-promo', array_filter(['type' => 'promo', 'q' => $search])) }}"
+                           class="btn btn-sm rounded-pill px-3 fw-bold {{ $type === 'promo' ? 'btn-success' : 'btn-outline-secondary' }}">
+                            Promo ({{ $counts['promo'] }})
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group input-group-sm">
+                            <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Cari tiket atau promo...">
+                            <button type="submit" class="btn fw-bold text-white" style="background-color: #143826;">Cari</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
-    </section>
 
-    {{-- Catalog Grid --}}
-    <section class="container">
+        {{-- Grid Kartu 3 Kolom --}}
         <div class="row g-4">
             @forelse($items as $item)
+                @php
+                    $hasPromo = !is_null($item->promo_price) && (float) $item->promo_price > 0;
+                    $hargaTampil = $hasPromo ? (float) $item->promo_price : (float) $item->original_price;
+                    $catColor = $item->type === 'ticket' ? '#15803D' : '#7E22CE';
+                    $catLabel = $item->type === 'ticket' ? 'TIKET MASUK' : 'PROMO SPESIAL';
+                    $ctaText = $item->type === 'ticket' ? 'Pesan Tiket' : 'Klaim Promo Ini';
+                @endphp
                 <div class="col-md-6 col-lg-4">
-                    <article class="tfi-promo-card">
-                        <div class="tfi-promo-img-wrap">
+                    <div class="promo-card-item {{ $loop->first ? 'is-featured' : '' }}">
+                        <div class="promo-card-media">
                             @if($item->image_url)
                                 <img src="{{ $item->image_url }}" alt="{{ $item->title }}">
                             @else
                                 <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center" style="color: #143826;">
-                                    <i class="bi bi-tree-fill fs-1 mb-1" style="color: #4CAB7B;"></i>
+                                    <i class="bi bi-ticket-perforated fs-1 mb-1" style="color: #4CAB7B;"></i>
                                     <span class="small fw-bold">The Forest Island</span>
                                 </div>
                             @endif
 
                             @if($item->discount_percent)
-                                <span class="tfi-discount-tag">HEMAT {{ $item->discount_percent }}%</span>
+                                <span class="promo-badge-topleft">HEMAT {{ $item->discount_percent }}%</span>
+                            @endif
+
+                            @if($item->badge_text)
+                                <span class="promo-badge-bottomright">{{ $item->badge_text }}</span>
                             @endif
                         </div>
 
                         <div class="p-4 d-flex flex-column flex-grow-1">
-                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                <span class="tfi-type-pill {{ $item->type === 'ticket' ? 'tfi-type-ticket' : 'tfi-type-promo' }}">
-                                    {{ $item->type === 'ticket' ? 'Tiket' : 'Promo' }}
-                                </span>
-                                @if($item->badge_text)
-                                    <span class="tfi-type-pill" style="background-color: #E8F8F0; color: #143826;">
-                                        {{ $item->badge_text }}
-                                    </span>
+                            <div class="promo-cat-label" style="color: {{ $catColor }};">{{ $catLabel }}</div>
+                            <h2 class="h5 fw-bold mb-2" style="color: #0F172A;">{{ $item->title }}</h2>
+
+                            <div class="mb-2">
+                                @if($hargaTampil > 0)
+                                    <span class="promo-price-text">Rp {{ number_format($hargaTampil, 0, ',', '.') }}</span>
+                                    @if($hasPromo)
+                                        <span class="promo-price-unit text-decoration-line-through ms-1">
+                                            Rp {{ number_format((float) $item->original_price, 0, ',', '.') }}
+                                        </span>
+                                    @endif
+                                @elseif($item->discount_percent)
+                                    <span class="promo-price-text">Diskon s/d {{ $item->discount_percent }}%</span>
+                                @else
+                                    <span class="promo-price-text">Hubungi Admin</span>
                                 @endif
                             </div>
 
-                            <h2 class="h5 fw-bold mb-2" style="color: #143826;">{{ $item->title }}</h2>
-
                             @if($item->description)
-                                <p class="small mb-3" style="color: #586169; font-weight: 500;">
-                                    {{ \Illuminate\Support\Str::limit($item->description, 130) }}
+                                <p class="small mb-4" style="color: #64748B; font-weight: 500;">
+                                    {{ \Illuminate\Support\Str::limit($item->description, 120) }}
                                 </p>
                             @endif
 
-                            <div class="mt-auto pt-3" style="border-top: 1px solid #EDF2EF;">
-                                <div class="d-flex align-items-baseline gap-2 mb-2">
-                                    @if(!is_null($item->promo_price) && (float) $item->promo_price > 0)
-                                        <span class="tfi-price-now">
-                                            Rp {{ number_format((float) $item->promo_price, 0, ',', '.') }}
-                                        </span>
-                                        <span class="tfi-price-old">
-                                            Rp {{ number_format((float) $item->original_price, 0, ',', '.') }}
-                                        </span>
-                                    @else
-                                        <span class="tfi-price-now">
-                                            Rp {{ number_format((float) $item->original_price, 0, ',', '.') }}
-                                        </span>
-                                    @endif
-                                </div>
-
-                                <div class="d-flex flex-wrap justify-content-between align-items-center small mb-3" style="color: #586169; font-weight: 500;">
-                                    <span>
-                                        <i class="bi bi-calendar-event me-1" style="color: #4CAB7B;"></i>
-                                        @if($item->valid_from || $item->valid_until)
-                                            {{ $item->valid_from ? $item->valid_from->format('d M Y') : 'Mulai' }}
-                                            &ndash;
-                                            {{ $item->valid_until ? $item->valid_until->format('d M Y') : 'Seterusnya' }}
-                                        @else
-                                            Berlaku fleksibel
-                                        @endif
-                                    </span>
-
-                                    @if(!is_null($item->quota))
-                                        <span>
-                                            <i class="bi bi-people-fill me-1" style="color: #4CAB7B;"></i>
-                                            Kuota {{ number_format($item->quota, 0, ',', '.') }}
-                                        </span>
-                                    @endif
-                                </div>
-
+                            <div class="mt-auto">
                                 <a
-                                    href="https://wa.me/628112600999?text={{ urlencode('Halo Admin The Forest Island, saya tertarik dengan: ' . $item->title) }}"
+                                    href="https://wa.me/628112600999?text={{ urlencode('Halo Admin The Forest Island Purwokerto, saya ingin pesan/info: ' . $item->title) }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="btn btn-forest-dark w-100 rounded-3"
+                                    class="{{ $loop->first ? 'promo-btn-dark' : 'promo-btn-light' }}"
                                 >
-                                    <i class="bi bi-whatsapp me-1"></i> Pesan / Info via WA
+                                    {{ $ctaText }}
                                 </a>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 </div>
             @empty
                 <div class="col-12">
-                    <div class="bg-white border rounded-4 p-5 text-center" style="border-color: #EDF2EF !important;">
-                        <i class="bi bi-ticket-perforated fs-1 d-block mb-2" style="color: #4CAB7B;"></i>
-                        <h3 class="h5 fw-bold" style="color: #143826;">Belum Ada Tiket atau Promo Ditemukan</h3>
-                        <p class="mb-3" style="color: #586169; font-weight: 500;">
-                            Coba ubah kata kunci pencarian atau pilih kategori lain.
-                        </p>
-                        <a href="{{ route('tiket-promo') }}" class="btn btn-forest-outline rounded-3">
-                            Tampilkan Semua
-                        </a>
+                    <div class="border rounded-4 p-5 text-center" style="border-color: #E2E8F0 !important;">
+                        <p class="fw-bold mb-3" style="color: #143826;">Belum ada data tiket atau promo yang tampil.</p>
+                        <a href="{{ route('tiket-promo') }}" class="btn btn-sm btn-outline-success rounded-pill px-4">Reset Filter</a>
                     </div>
                 </div>
             @endforelse
@@ -365,6 +254,32 @@
                 {{ $items->links() }}
             </div>
         @endif
-    </section>
+
+        {{-- Banner Bawah --}}
+        <div class="promo-event-banner mt-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-extrabold mb-1">Rencanakan Acara Anda Tanpa Ribet</h2>
+                    <p class="mb-0" style="color: rgba(255,255,255,0.85); font-weight: 500;">
+                        Jangan sampai kehabisan tempat untuk acara spesial Anda. Amankan slot rombongan atau acara via WhatsApp sekarang.
+                    </p>
+                </div>
+                <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a
+                        href="https://wa.me/628112600999?text={{ urlencode('Halo Admin The Forest Island Purwokerto, saya ingin reservasi acara/rombongan.') }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn fw-bold px-3 py-2 rounded-3"
+                        style="background-color: #25D366; color: #FFFFFF;"
+                    >
+                        <i class="bi bi-chat-dots-fill me-1"></i> Hubungi Kami!
+                    </a>
+                    <a href="{{ route('tiket-promo') }}" class="btn btn-outline-light fw-bold px-3 py-2 rounded-3">
+                        Lihat Paket Lagi &uarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
